@@ -21,7 +21,8 @@ const copy = getUiCopy(locale);
 const publishedInLocale = publishedPosts(await getCollection('blog'), locale);
 const posts = publishedInLocale.slice(0, 5);
 const languageTargets = staticLanguageTargets('/');
-const { tagline } = profile.copy[locale];
+const { tagline, highlights } = profile.copy[locale];
+const now = highlights.slice(0, 2).join(' · ');
 ---
 
 <SiteLayout
@@ -39,6 +40,11 @@ const { tagline } = profile.copy[locale];
 				<p class="eyebrow" data-reveal>{copy.home.eyebrow}</p>
 				<h1 id="home-title" data-reveal="heading">{profile.name}</h1>
 				<p class="home-tagline" data-reveal>{tagline}</p>
+				<p class="home-now" data-reveal><span class="home-now-label">{copy.home.now}</span>{now}</p>
+				<p class="home-actions" data-reveal>
+					<a class="action-link" href={localizedPath(locale, '/about/')}>{copy.nav.about} <span aria-hidden="true">→</span></a>
+					<a class="action-link" href={localizedPath(locale, '/blog/')}>{copy.nav.blog} <span aria-hidden="true">→</span></a>
+				</p>
 			</div>
 		</section>
 
@@ -87,15 +93,42 @@ const { tagline } = profile.copy[locale];
 		padding-bottom: var(--space-section);
 	}
 
-	/* The map is absolutely positioned; keep the hero at least as tall so it never reaches the next section. */
+	/*
+	 * The map is absolutely positioned 3rem from the top. The hero is the map's height plus 3rem
+	 * above and below, so centring the copy in it centres the copy against the map.
+	 */
 	@media (min-width: 721px) {
 		.home-hero {
-			min-height: calc(min(38rem, 54vw) * 0.62 + 4rem + var(--space-section));
+			display: grid;
+			align-items: center;
+			min-height: calc(min(38rem, 54vw) * 0.62 + 6rem + var(--space-section));
 		}
 	}
 
 	.hero-copy {
 		max-width: 58rem;
+	}
+
+	.home-now {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem 0.75rem;
+		align-items: baseline;
+		margin: 1.75rem 0 0;
+		color: var(--text-muted);
+	}
+
+	.home-now-label {
+		color: var(--accent-strong);
+		font-size: var(--text-label);
+		font-weight: 600;
+	}
+
+	.home-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.75rem;
+		margin: 1.5rem 0 0;
 	}
 
 	.home-hero h1 {

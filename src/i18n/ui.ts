@@ -23,6 +23,7 @@ export interface UiCopy {
     introduction: string;
     featuredProjects: string;
     recentWriting: string;
+    now: string;
     board: {
       title: string;
       date: string;
@@ -139,6 +140,7 @@ const uiCopy: Record<Locale, UiCopy> = {
       introduction: 'A founder and web developer based in Tokyo.',
       featuredProjects: 'Featured projects',
       recentWriting: 'Recent writing',
+      now: 'Now',
       board: {
         title: 'Departures',
         date: 'Date',
@@ -258,6 +260,7 @@ const uiCopy: Record<Locale, UiCopy> = {
       introduction: '東京を拠点に活動する起業家・Web 開発者です。',
       featuredProjects: '注目のプロジェクト',
       recentWriting: '最近の執筆',
+      now: 'いま',
       board: {
         title: '出発',
         date: '日付',
@@ -377,6 +380,7 @@ const uiCopy: Record<Locale, UiCopy> = {
       introduction: '一名常驻东京的创业者和 Web 开发者。',
       featuredProjects: '重点项目',
       recentWriting: '近期文章',
+      now: '现在',
       board: {
         title: '出发',
         date: '日期',

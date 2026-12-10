@@ -13,14 +13,15 @@ export function initHeroRoute(hero: HTMLElement): void {
 
 	const waypoints = hero.querySelectorAll('[data-hero-waypoint]');
 	utils.set(waypoints, { opacity: 0, scale: 0.3 });
-	animate(waypoints, { opacity: 1, scale: 1, duration: 500, delay: stagger(350, { start: 300 }), ease: 'out(3)' });
+	// The map joins after the hero copy has revealed: waypoints, then the route.
+	animate(waypoints, { opacity: 1, scale: 1, duration: 500, delay: stagger(300, { start: 900 }), ease: 'out(3)' });
 
 	const flight = 12000;
 	const landing = 900;
 	const track = svg.createDrawable(path);
 	plane.removeAttribute('transform');
 	utils.set(plane, { opacity: 0 });
-	createTimeline({ delay: 1400, loop: true, loopDelay: 1000 })
+	createTimeline({ delay: 1900, loop: true, loopDelay: 1000 })
 		.add(plane, { opacity: [0, 1], duration: 400, ease: 'linear' }, 0)
 		.add(plane, { ...svg.createMotionPath(path), duration: flight, ease: 'inOutSine' }, 0)
 		.add(track, { draw: ['0 0', '0 1'], duration: flight, ease: 'inOutSine' }, 0)
