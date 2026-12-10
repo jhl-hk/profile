@@ -59,11 +59,11 @@ const copy = getUiCopy(locale).accessibility;
 		border: 1px solid var(--border);
 		border-radius: 50%;
 		background: var(--surface-raised);
-		transition: transform 120ms var(--ease-out);
+		transition: transform var(--dur-hover) var(--ease-out);
 	}
 
 	.theme-switcher:active {
-		transform: scale(0.94);
+		transform: scale(0.96);
 	}
 
 	svg {
@@ -75,7 +75,7 @@ const copy = getUiCopy(locale).accessibility;
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		stroke-width: 1.7;
-		transition: opacity 160ms ease, transform 160ms ease;
+		transition: opacity var(--dur-hover) var(--ease-out), transform var(--dur-hover) var(--ease-out);
 	}
 
 	.moon,

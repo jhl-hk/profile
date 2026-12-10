@@ -76,7 +76,8 @@ const [, origin] = heroMapAirports;
 	.hero-route {
 		position: absolute;
 		z-index: -1;
-		top: -1rem;
+		/* Low enough that the route and Shanghai waypoint pass under the name's descenders. */
+		top: 3rem;
 		right: -3rem;
 		width: min(38rem, 54vw);
 		pointer-events: none;
@@ -100,7 +101,7 @@ const [, origin] = heroMapAirports;
 	.graticule text,
 	.legs text {
 		fill: var(--text-faint);
-		font-family: var(--font-mono);
+		font-family: var(--font-ui);
 		font-size: 9px;
 		letter-spacing: 0.08em;
 	}
@@ -148,7 +149,7 @@ const [, origin] = heroMapAirports;
 
 	.waypoint text {
 		fill: var(--text-faint);
-		font-family: var(--font-mono);
+		font-family: var(--font-ui);
 		letter-spacing: 0.08em;
 	}
 

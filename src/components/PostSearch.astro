@@ -19,7 +19,7 @@ const initialResult = copy.resultCount.replace('{count}', String(count));
 	data-result-count={copy.resultCount}
 	data-no-results={copy.noResults}
 >
-	<label for={`post-search-${locale}`}>{copy.search}</label>
+	<label class="label" for={`post-search-${locale}`}>{copy.search}</label>
 	<div class="search-field">
 		<span class="prompt" aria-hidden="true">grep -i</span>
 		<input
@@ -92,9 +92,6 @@ const initialResult = copy.resultCount.replace('{count}', String(count));
 <style>
 	label {
 		display: block;
-		margin-bottom: 0.65rem;
-		font-size: 0.85rem;
-		font-weight: 600;
 	}
 
 	.search-field {
@@ -107,7 +104,7 @@ const initialResult = copy.resultCount.replace('{count}', String(count));
 		display: flex;
 		align-items: center;
 		color: var(--accent-strong);
-		font-family: var(--font-mono);
+		font-family: var(--font-ui);
 		font-size: 0.82rem;
 		pointer-events: none;
 	}
@@ -121,7 +118,7 @@ const initialResult = copy.resultCount.replace('{count}', String(count));
 
 	input {
 		padding-inline-start: 5.6rem;
-		font-family: var(--font-mono);
+		font-family: var(--font-ui);
 		font-size: 0.86rem;
 	}
 

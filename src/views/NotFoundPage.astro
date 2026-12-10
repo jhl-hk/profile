@@ -1,5 +1,6 @@
 ---
 import Flaps from '../components/Flaps.astro';
+import TraceBreadcrumb from '../components/TraceBreadcrumb.astro';
 import NotFoundTerminal from '../components/NotFoundTerminal.astro';
 import { getUiCopy } from '../i18n/ui';
 import SiteLayout from '../layouts/SiteLayout.astro';
@@ -22,17 +23,18 @@ const copy = getUiCopy(locale);
 	languageTargets={staticLanguageTargets('/404/')}
 >
 	<section class="not-found page-shell">
+		<TraceBreadcrumb locale={locale} hops={[]} unreachable />
 		<p class="error-code" aria-hidden="true" data-reveal="flaps"><span class="error-board board-surface"><Flaps text="404" /></span></p>
 		<h1 data-reveal="heading">{copy.notFound.title}</h1>
 		<p data-reveal>{copy.notFound.description}</p>
 		<NotFoundTerminal locale={locale} />
-		<a href={localizedPath(locale)} data-reveal>{copy.actions.backHome}</a>
+		<p class="back" data-reveal><a class="action-link" href={localizedPath(locale)}><span aria-hidden="true">←</span> {copy.actions.backHome}</a></p>
 	</section>
 </SiteLayout>
 
 <style>
 	.not-found {
-		padding-block: clamp(3rem, 10vw, 9rem);
+		--trace-align: center;
 		text-align: center;
 	}
 
@@ -51,17 +53,19 @@ const copy = getUiCopy(locale);
 		margin-block: 0.2em;
 	}
 
-	.not-found > p:not(.error-code) {
+	.not-found > p:not(.error-code, .back) {
 		color: var(--text-muted);
-		font-family: var(--font-reading);
+		font-family: var(--font-ui);
 		font-size: 1.2rem;
 	}
 
-	.not-found a {
+	.back {
+		margin: 1.5rem 0 0;
+	}
+
+	.back a {
 		display: inline-flex;
-		margin-top: 1.5rem;
 		min-height: 2.75rem;
 		align-items: center;
-		font-weight: 700;
 	}
 </style>

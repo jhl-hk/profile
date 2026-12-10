@@ -6,14 +6,17 @@ import { localizedPath, type Locale } from '../lib/i18n';
 interface Props {
 	locale: Locale;
 	hops: { label: string; href?: string }[];
+	/** Ends the route with a timed-out hop (`* * *`), for pages that don't exist. */
+	unreachable?: boolean;
 }
 
-const { locale, hops } = Astro.props;
+const { locale, hops, unreachable = false } = Astro.props;
+const copy = getUiCopy(locale);
 const host = new URL(SITE_ORIGIN).host;
 const route = [{ label: host, href: localizedPath(locale) }, ...hops];
 ---
 
-<nav class="trace" aria-label={getUiCopy(locale).accessibility.breadcrumb} data-reveal>
+<nav class="trace" aria-label={copy.accessibility.breadcrumb} data-reveal>
 	<span class="trace-command" aria-hidden="true">traceroute</span>
 	<ol>
 		{route.map((hop, index) => (
@@ -27,6 +30,15 @@ const route = [{ label: host, href: localizedPath(locale) }, ...hops];
 				{hop.href ? <a href={hop.href}>{hop.label}</a> : <span aria-current="page">{hop.label}</span>}
 			</li>
 		))}
+		{unreachable && (
+			<li class="unreachable">
+				<svg class="hop-arrow" viewBox="0 0 14 8" aria-hidden="true">
+					<path d="M1 4h11M9 1l3 3-3 3" />
+				</svg>
+				<span class="hop" aria-hidden="true">{route.length + 1}</span>
+				<span aria-current="page"><span aria-hidden="true">* * * </span>{copy.notFound.unreachable}</span>
+			</li>
+		)}
 	</ol>
 </nav>
 
@@ -39,7 +51,7 @@ const route = [{ label: host, href: localizedPath(locale) }, ...hops];
 		gap: 0.3rem 0.75rem;
 		margin-bottom: 1.25rem;
 		color: var(--text-muted);
-		font-family: var(--font-mono);
+		font-family: var(--font-ui);
 		font-size: 0.74rem;
 	}
 
@@ -88,11 +100,18 @@ const route = [{ label: host, href: localizedPath(locale) }, ...hops];
 	a {
 		color: var(--text-muted);
 		text-decoration: none;
+		transition: color var(--dur-hover) var(--ease-out);
 	}
 
-	a:hover {
-		color: var(--text);
-		text-decoration: underline;
+	@media (hover: hover) and (pointer: fine) {
+		a:hover {
+			color: var(--text);
+			text-decoration: underline;
+		}
+	}
+
+	.unreachable [aria-current='page'] {
+		color: var(--text-faint);
 	}
 
 	[aria-current='page'] {

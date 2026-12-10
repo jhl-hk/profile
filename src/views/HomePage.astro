@@ -45,7 +45,7 @@ const { tagline } = profile.copy[locale];
 		<section class="home-section" aria-labelledby="featured-projects">
 			<div class="section-heading">
 				<h2 id="featured-projects" data-reveal="heading">{copy.home.featuredProjects}</h2>
-				<a href={localizedPath(locale, '/projects/')}>{copy.actions.viewAll}</a>
+				<a class="action-link" data-reveal href={localizedPath(locale, '/projects/')}>{copy.actions.viewAll} <span aria-hidden="true">→</span></a>
 			</div>
 			<ServerRack projects={projects} locale={locale} />
 		</section>
@@ -53,7 +53,7 @@ const { tagline } = profile.copy[locale];
 		<section class="home-section" aria-labelledby="recent-writing">
 			<div class="section-heading">
 				<h2 id="recent-writing" data-reveal="heading">{copy.home.recentWriting}</h2>
-				<a href={localizedPath(locale, '/blog/')}>{copy.actions.viewAll}</a>
+				<a class="action-link" data-reveal href={localizedPath(locale, '/blog/')}>{copy.actions.viewAll} <span aria-hidden="true">→</span></a>
 			</div>
 			{
 				posts.length > 0
@@ -68,12 +68,14 @@ const { tagline } = profile.copy[locale];
 			}
 		</section>
 
-		<section class="home-contact surface" aria-labelledby="contact-title" data-reveal>
+		<section class="home-contact surface" aria-labelledby="contact-title">
 			<div>
-				<p class="eyebrow">{copy.actions.getInTouch}</p>
-				<h2 id="contact-title">{profile.copy[locale].contact}</h2>
+				<p class="eyebrow" data-reveal>{copy.actions.getInTouch}</p>
+				<h2 id="contact-title" data-reveal="heading">{profile.copy[locale].contact}</h2>
 			</div>
-			<SocialLinks locale={locale} />
+			<div data-reveal>
+				<SocialLinks locale={locale} />
+			</div>
 		</section>
 	</div>
 </SiteLayout>
@@ -82,12 +84,18 @@ const { tagline } = profile.copy[locale];
 	.home-hero {
 		position: relative;
 		isolation: isolate;
-		padding-bottom: clamp(5rem, 12vw, 10rem);
+		padding-bottom: var(--space-section);
+	}
+
+	/* The map is absolutely positioned; keep the hero at least as tall so it never reaches the next section. */
+	@media (min-width: 721px) {
+		.home-hero {
+			min-height: calc(min(38rem, 54vw) * 0.62 + 4rem + var(--space-section));
+		}
 	}
 
 	.hero-copy {
 		max-width: 58rem;
-		padding-top: clamp(2rem, 7vw, 6rem);
 	}
 
 	.home-hero h1 {
@@ -98,32 +106,17 @@ const { tagline } = profile.copy[locale];
 		max-width: 40rem;
 		margin-bottom: 0;
 		color: var(--text-muted);
-		font-family: var(--font-reading);
-		font-size: clamp(1.3rem, 3vw, 1.9rem);
+		font-family: var(--font-ui);
+		font-size: var(--text-lead);
 		line-height: 1.35;
 	}
 
 	.home-section {
-		margin-bottom: clamp(5rem, 12vw, 9rem);
+		margin-bottom: var(--space-section);
 	}
 
-	.section-heading {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 1rem;
-		margin-bottom: 1.25rem;
-	}
-
-	.section-heading h2 {
-		margin: 0;
-		font-size: clamp(1.8rem, 4vw, 3rem);
-	}
-
-	.section-heading a {
-		font-size: 0.9rem;
-		font-weight: 700;
-		white-space: nowrap;
+	.post-list :global(.post-row:last-child) {
+		border-bottom: 1px solid var(--border);
 	}
 
 	.empty-state {

@@ -11,7 +11,6 @@
 	--code-string: #4f6b22;
 	--focus: #b0700f;
 	--font-ui: -apple-system, BlinkMacSystemFont, var(--font-inter), "Hiragino Sans", "Noto Sans JP", "Noto Sans SC", sans-serif;
-	--font-display: var(--font-source-serif), "Iowan Old Style", "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif SC", Georgia, serif;
 	--font-reading: var(--font-source-serif), "Iowan Old Style", "Yu Mincho", "Noto Serif JP", "Noto Serif SC", Georgia, serif;
 	--font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo, monospace;
 	--page-width: 1080px;
@@ -22,6 +21,15 @@
 	--shadow-whisper: 0 1rem 3rem rgba(48, 43, 38, 0.06);
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+	/* Type roles: one size per role across every page. */
+	--h2-section: clamp(1.9rem, 3.6vw, 2.9rem);
+	--h3-card: clamp(1.4rem, 2.6vw, 1.9rem);
+	--text-lead: clamp(1.2rem, 2.2vw, 1.5rem);
+	--text-label: 0.85rem;
+	/* Spacing roles. */
+	--space-section: clamp(5rem, 12vw, 9rem);
+	--space-row: clamp(2rem, 4.5vw, 3rem);
+	--dur-hover: 160ms;
 	color-scheme: light;
 }
 
@@ -43,7 +51,6 @@
 :root:lang(zh),
 :lang(zh) {
 	--font-ui: -apple-system, BlinkMacSystemFont, var(--font-inter), "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-	--font-display: var(--font-source-serif), "Iowan Old Style", "Songti SC", "Noto Serif SC", Georgia, serif;
 	--font-reading: var(--font-source-serif), "Iowan Old Style", "Songti SC", "Noto Serif SC", Georgia, serif;
 }
 
@@ -114,13 +121,14 @@ h3,
 h4,
 h5,
 h6 {
-	margin-block: 0 0.65em;
+	margin-block: 0 0.6em;
 	color: var(--text);
-	font-family: var(--font-display);
+	/* Serif display, Anthropic-style: light weight, gentle tracking. */
+	font-family: var(--font-reading);
 	font-optical-sizing: auto;
-	font-weight: 500;
-	line-height: 1.08;
-	letter-spacing: -0.02em;
+	font-weight: 400;
+	line-height: 1.1;
+	letter-spacing: -0.015em;
 	text-wrap: balance;
 }
 
@@ -292,8 +300,9 @@ pre > code {
 	background: #1c1b19;
 	box-shadow: var(--shadow-whisper), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 	color: var(--board-text);
-	font-family: var(--font-mono);
-	font-weight: 700;
+	font-family: var(--font-ui);
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
 }
 
 .flap {
@@ -401,10 +410,9 @@ table {
 
 .prose th {
 	color: var(--text-muted);
-	font-family: var(--font-mono);
-	font-size: 0.78em;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
+	font-family: var(--font-ui);
+	font-size: 0.85em;
+	font-weight: 600;
 	white-space: nowrap;
 }
 
@@ -476,7 +484,7 @@ table {
 .embed-card-host,
 .embed-card-facts {
 	color: var(--text-muted);
-	font-family: var(--font-mono);
+	font-family: var(--font-ui);
 	font-size: 0.72rem;
 }
 
@@ -555,6 +563,11 @@ textarea {
 	margin-inline: auto;
 }
 
+/* main's bottom padding is the gap above the footer; `main` out-specifies scoped section margins. */
+main .page-shell > :last-child {
+	margin-bottom: 0;
+}
+
 .reading-column {
 	width: min(100%, var(--reading-width));
 	margin-inline: auto;
@@ -578,6 +591,95 @@ textarea {
 	box-shadow: var(--shadow-whisper);
 }
 
+/* Clickable card: .surface plus the shared hover and press. */
+.card-link {
+	color: var(--text);
+	text-decoration: none;
+	transition:
+		border-color var(--dur-hover) var(--ease-out),
+		transform var(--dur-hover) var(--ease-out);
+}
+
+.card-link:active {
+	transform: scale(0.99);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.card-link:hover {
+		border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+	}
+}
+
+/* Section header: top rule, h2, optional right-aligned action link. */
+.section-heading {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 2rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--border);
+}
+
+.section-heading h2 {
+	margin: 0;
+	font-size: var(--h2-section);
+}
+
+/* Action link: accent, no underline, trailing arrow in markup ("View all →", "← Back home"). */
+.action-link {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.3em;
+	color: var(--accent-strong);
+	font-family: var(--font-ui);
+	font-size: 0.9rem;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: color var(--dur-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.action-link:hover {
+		color: var(--text);
+	}
+}
+
+/* Static tag. Not interactive: no hover. */
+.chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.15rem 0.6rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-pill);
+	color: var(--text-muted);
+	font-family: var(--font-ui);
+	font-size: 0.78rem;
+	line-height: 1.5;
+}
+
+.sample-badge {
+	padding: 0.08rem 0.5rem;
+	border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--border));
+	border-radius: var(--radius-pill);
+	color: var(--accent-strong);
+	font-family: var(--font-ui);
+	font-size: 0.75rem;
+	font-weight: 600;
+}
+
+/* Small UI heading inside rails and asides (TOC, topics, translations). */
+.label {
+	margin: 0 0 0.75rem;
+	color: var(--text-muted);
+	font-family: var(--font-ui);
+	font-size: var(--text-label);
+	font-weight: 600;
+	letter-spacing: normal;
+	line-height: 1.4;
+}
+
 .pill-nav {
 	display: flex;
 	align-items: center;
@@ -593,11 +695,6 @@ textarea {
 	font-family: var(--font-ui);
 	font-size: 0.85rem;
 	font-variant-numeric: tabular-nums;
-}
-
-.meta .flight {
-	font-family: var(--font-mono);
-	font-size: 0.92em;
 }
 
 .sr-only {

@@ -24,7 +24,7 @@ const year = new Date().getFullYear();
         {copy.footer.poweredBy.before && (
           <span>{copy.footer.poweredBy.before}</span>
         )}
-        <a href="https://yunzheng.space/orbit" target="_blank" rel="noopener">
+        <a href="https://yunzheng.space/orbit" target="_blank" rel="noopener noreferrer">
           <img
             src="https://yunzheng.space/assets/logo-sm.webp"
             alt=""
@@ -33,7 +33,7 @@ const year = new Date().getFullYear();
             loading="lazy"
             decoding="async"
           />
-          Orbit (YunZheng Lab)
+          Orbit (YunZheng Lab) <span aria-hidden="true">↗</span>
         </a>
         {copy.footer.poweredBy.after && (
           <span>{copy.footer.poweredBy.after}</span>
@@ -58,7 +58,6 @@ const year = new Date().getFullYear();
 
 <style>
   .site-footer {
-    margin-top: clamp(4rem, 10vw, 8rem);
     padding-block: 2.5rem 3.5rem;
     border-top: 1px solid var(--border);
   }
@@ -78,7 +77,8 @@ const year = new Date().getFullYear();
   }
 
   .footer-name {
-    font-weight: 700;
+    font-family: var(--font-ui);
+    font-weight: 600;
   }
 
   .filing {
@@ -103,10 +103,13 @@ const year = new Date().getFullYear();
     align-items: center;
     gap: 0.35rem;
     color: var(--text-muted);
+    transition: color var(--dur-hover) var(--ease-out);
   }
 
-  .powered-by a:hover {
-    color: var(--accent-strong);
+  @media (hover: hover) and (pointer: fine) {
+    .powered-by a:hover {
+      color: var(--accent-strong);
+    }
   }
 
   .powered-by img {

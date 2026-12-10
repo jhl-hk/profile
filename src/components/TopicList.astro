@@ -14,7 +14,7 @@ const normalize = (value: string) => normalizeFilterValue(value, locale);
 ---
 
 <div class="topic-list">
-	<h2>{copy.topics}</h2>
+	<h2 class="label">{copy.topics}</h2>
 	<div class="topic-buttons">
 		<button type="button" data-topic-filter="" aria-pressed="true">{copy.allTopics}</button>
 		{
@@ -26,14 +26,6 @@ const normalize = (value: string) => normalizeFilterValue(value, locale);
 </div>
 
 <style>
-	h2 {
-		margin-bottom: 0.65rem;
-		font-family: var(--font-ui);
-		font-size: 0.85rem;
-		font-weight: 600;
-		letter-spacing: normal;
-	}
-
 	.topic-buttons {
 		display: flex;
 		flex-wrap: wrap;
@@ -47,16 +39,27 @@ const normalize = (value: string) => normalizeFilterValue(value, locale);
 		border-radius: var(--radius-pill);
 		background: transparent;
 		color: var(--text-muted);
+		font-family: var(--font-ui);
 		font-size: 0.82rem;
+		font-weight: 500;
+		transition:
+			color var(--dur-hover) var(--ease-out),
+			background-color var(--dur-hover) var(--ease-out),
+			transform var(--dur-hover) var(--ease-out);
 	}
 
-	button:hover,
+	button:active {
+		transform: scale(0.96);
+	}
+
 	button[aria-pressed='true'] {
-		border-color: var(--accent);
+		background: var(--surface-muted);
 		color: var(--text);
 	}
 
-	button[aria-pressed='true'] {
-		background: var(--surface-raised);
+	@media (hover: hover) and (pointer: fine) {
+		button:hover {
+			color: var(--text);
+		}
 	}
 </style>

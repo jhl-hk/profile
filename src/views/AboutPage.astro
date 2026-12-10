@@ -35,18 +35,24 @@ const pathname = localizedPath(locale, '/about/');
 	languageTargets={staticLanguageTargets('/about/')}
 >
 	<div class="page-shell">
-		<PageIntro locale={locale} hop="about" eyebrow={copy.nav.about} title={copy.about.title} />
+		<PageIntro locale={locale} hop="about" eyebrow={copy.nav.about} title={copy.about.title} description={copy.about.description} />
 
-		<section class="profile-overview" aria-labelledby="profile-name">
-			<Image class="portrait surface" src={portrait} width={480} height={480} alt={profile.name} loading="eager" data-reveal />
-			<div data-reveal>
-				<p class="eyebrow">{copy.about.biography}</p>
-				<h2 id="profile-name">{profile.legalName}</h2>
-				<p class="profile-role">{profile.copy[locale].role} · {profile.copy[locale].location}</p>
-				<ul class="profile-points">
-					{profile.copy[locale].highlights.map((point) => <li>{point}</li>)}
-				</ul>
-				<SocialLinks locale={locale} />
+		<section class="profile-overview" aria-labelledby="biography-title">
+			<div class="section-heading">
+				<h2 id="biography-title" data-reveal="heading">{copy.about.biography}</h2>
+			</div>
+			<div class="profile-overview-grid">
+				<Image class="portrait surface" src={portrait} width={480} height={480} alt={profile.name} loading="eager" data-reveal />
+				<div>
+					<h3 class="profile-name" data-reveal>{profile.legalName}</h3>
+					<p class="profile-role" data-reveal>{profile.copy[locale].role} · {profile.copy[locale].location}</p>
+					<ul class="profile-points">
+						{profile.copy[locale].highlights.map((point) => <li data-reveal>{point}</li>)}
+					</ul>
+					<div data-reveal>
+						<SocialLinks locale={locale} />
+					</div>
+				</div>
 			</div>
 		</section>
 
@@ -54,25 +60,29 @@ const pathname = localizedPath(locale, '/about/');
 		<ProfileTimeline locale={locale} title={copy.about.projects} records={profile.projects} />
 		<ProfileTimeline locale={locale} title={copy.about.education} records={profile.education} />
 
-		<section class="profile-details" aria-labelledby="interests-title" data-reveal>
-			<h2 id="interests-title" data-reveal="heading">{copy.about.interests}</h2>
+		<section class="profile-details" aria-labelledby="interests-title">
+			<div class="section-heading">
+				<h2 id="interests-title" data-reveal="heading">{copy.about.interests}</h2>
+			</div>
 			<ul class="interests">
-				{interests.map((interest) => <li>{interest.copy[locale].label}</li>)}
+				{interests.map((interest) => <li data-reveal>{interest.copy[locale].label}</li>)}
 			</ul>
 		</section>
 
-		<section class="profile-details" aria-labelledby="skills-title" data-reveal>
-			<h2 id="skills-title" data-reveal="heading">{copy.about.skills}</h2>
+		<section class="profile-details" aria-labelledby="skills-title">
+			<div class="section-heading">
+				<h2 id="skills-title" data-reveal="heading">{copy.about.skills}</h2>
+			</div>
 			<div class="skill-grid">
 				<div class="skill-technical">
-					<h3>{copy.about.technical}</h3>
+					<h3 data-reveal>{copy.about.technical}</h3>
 					<dl class="skill-groups">
 						{technicalGroups.map(({ group, skills }) => (
-							<div>
+							<div data-reveal>
 								<dt>{copy.about.skillGroups[group]}</dt>
 								<dd>
 									<ul class="skill-chips">
-										{skills.map((skill) => <li>{skill.copy[locale].label}</li>)}
+										{skills.map((skill) => <li class="chip">{skill.copy[locale].label}</li>)}
 									</ul>
 								</dd>
 							</div>
@@ -80,16 +90,16 @@ const pathname = localizedPath(locale, '/about/');
 					</dl>
 				</div>
 				<div>
-					<h3>{copy.about.business}</h3>
-					<ul class="skill-list">{businessSkills.map((skill) => <li>{skill.copy[locale].label}</li>)}</ul>
+					<h3 data-reveal>{copy.about.business}</h3>
+					<ul class="skill-list">{businessSkills.map((skill) => <li data-reveal>{skill.copy[locale].label}</li>)}</ul>
 				</div>
 				<div>
-					<h3>{copy.about.languages}</h3>
+					<h3 data-reveal>{copy.about.languages}</h3>
 					<ul class="skill-list">
 						{languages.map((skill) => {
 							const level = 'level' in skill ? skill.level : 0;
 							return (
-								<li class="language">
+								<li class="language" data-reveal>
 									<span class="language-name">{skill.copy[locale].label}</span>
 									<span class="language-meter" aria-hidden="true">
 										{levelSteps.map((step) => <i class:list={{ filled: step <= level }} />)}
@@ -103,11 +113,13 @@ const pathname = localizedPath(locale, '/about/');
 			</div>
 		</section>
 
-		<section class="profile-details" aria-labelledby="certifications-title" data-reveal>
-			<h2 id="certifications-title" data-reveal="heading">{copy.about.certifications}</h2>
+		<section class="profile-details" aria-labelledby="certifications-title">
+			<div class="section-heading">
+				<h2 id="certifications-title" data-reveal="heading">{copy.about.certifications}</h2>
+			</div>
 			<ul class="certifications">
 				{profile.certifications.map((certification) => (
-					<li><strong>{certification.copy[locale].name}</strong><span>{certification.issuer}</span></li>
+					<li data-reveal><strong>{certification.copy[locale].name}</strong><span>{certification.issuer}</span></li>
 				))}
 			</ul>
 		</section>
@@ -115,12 +127,16 @@ const pathname = localizedPath(locale, '/about/');
 </SiteLayout>
 
 <style>
-	.profile-overview {
+	.profile-overview,
+	.profile-details {
+		margin-bottom: var(--space-section);
+	}
+
+	.profile-overview-grid {
 		display: grid;
 		grid-template-columns: minmax(11rem, 0.45fr) minmax(0, 1.55fr);
 		gap: clamp(2rem, 7vw, 6rem);
 		align-items: start;
-		padding-bottom: clamp(4rem, 8vw, 7rem);
 	}
 
 	.portrait {
@@ -129,9 +145,9 @@ const pathname = localizedPath(locale, '/about/');
 		object-fit: cover;
 	}
 
-	.profile-overview h2 {
+	.profile-name {
 		margin-bottom: 0.25rem;
-		font-size: clamp(1.8rem, 4vw, 3.1rem);
+		font-size: var(--h3-card);
 	}
 
 	.profile-role {
@@ -151,25 +167,13 @@ const pathname = localizedPath(locale, '/about/');
 		display: flex;
 		align-items: baseline;
 		gap: 0.6rem;
-		font-size: 1.1rem;
-		font-weight: 700;
+		font-weight: 500;
 	}
 
 	.profile-points li::before {
-		content: '▸';
-		content: '▸' / '';
-		color: var(--accent);
-		font-family: var(--font-mono);
-	}
-
-	.profile-details {
-		padding-block: clamp(2.5rem, 6vw, 5rem);
-		border-top: 1px solid var(--border);
-	}
-
-	.profile-details > h2 {
-		margin-bottom: 1.5rem;
-		font-size: clamp(1.6rem, 3vw, 2.4rem);
+		content: '–';
+		content: '–' / '';
+		color: var(--text-faint);
 	}
 
 	.skill-grid {
@@ -196,22 +200,14 @@ const pathname = localizedPath(locale, '/about/');
 		grid-template-columns: minmax(7rem, 0.22fr) minmax(0, 1fr);
 		gap: 1rem;
 		align-items: baseline;
-		padding-block: 0.85rem;
+		padding-block: calc(var(--space-row) / 2);
 		border-top: 1px solid var(--border);
 	}
 
 	.skill-groups dt {
-		color: var(--text-faint);
-		font-family: var(--font-mono);
-		font-size: 0.78rem;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-	}
-
-	.skill-groups dt::before {
-		content: '// ';
-		content: '// ' / '';
-		color: var(--accent);
+		color: var(--text-muted);
+		font-size: var(--text-label);
+		font-weight: 600;
 	}
 
 	.skill-groups dd {
@@ -225,23 +221,6 @@ const pathname = localizedPath(locale, '/about/');
 		margin: 0;
 		padding: 0;
 		list-style: none;
-	}
-
-	.skill-chips li {
-		padding: 0.2rem 0.65rem;
-		border: 1px solid var(--border);
-		border-radius: var(--radius-pill);
-		background: var(--surface-raised);
-		font-family: var(--font-ui);
-		font-size: 0.85rem;
-		transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out);
-	}
-
-	@media (hover: hover) {
-		.skill-chips li:hover {
-			border-color: var(--accent);
-			color: var(--accent-strong);
-		}
 	}
 
 	.skill-list,
@@ -258,13 +237,17 @@ const pathname = localizedPath(locale, '/about/');
 		display: flex;
 		justify-content: space-between;
 		gap: 1rem;
-		padding-block: 0.65rem;
+		padding-block: calc(var(--space-row) / 2);
 		border-top: 1px solid var(--border);
+	}
+
+	.certifications li strong {
+		font-weight: 600;
 	}
 
 	.certifications li span {
 		color: var(--text-muted);
-		font-size: 0.88rem;
+		font-size: var(--text-label);
 	}
 
 	.skill-list .language {
@@ -293,7 +276,7 @@ const pathname = localizedPath(locale, '/about/');
 	.language-proficiency {
 		grid-column: 1 / -1;
 		color: var(--text-muted);
-		font-size: 0.85rem;
+		font-size: var(--text-label);
 	}
 
 	.certifications {
@@ -305,7 +288,7 @@ const pathname = localizedPath(locale, '/about/');
 	}
 
 	@media (max-width: 720px) {
-		.profile-overview,
+		.profile-overview-grid,
 		.skill-grid,
 		.skill-groups > div {
 			grid-template-columns: 1fr;

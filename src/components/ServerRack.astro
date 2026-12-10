@@ -33,7 +33,7 @@ const portLit = (device: number, port: number) => (device * 3 + port * 5) % 7 < 
 						class="device"
 						href={project.url}
 						target="_blank"
-						rel="noreferrer"
+						rel="noopener noreferrer"
 						aria-label={`${copy.externalProject}: ${project.name} · ${copy[project.status]}`}
 					>
 						<span class="lamps" aria-hidden="true">
@@ -41,7 +41,7 @@ const portLit = (device: number, port: number) => (device * 3 + port * 5) % 7 < 
 							<span class="lamp link"></span><span class="lamp-label">LNK</span>
 						</span>
 						<span class="device-id">
-							<span class="device-name">{project.name}</span>
+							<span class="device-name">{project.name} <span class="device-arrow" aria-hidden="true">↗</span></span>
 							<span class="device-host">{linkHost(project.url)}<span class="device-tags"> · {project.tags.join(' · ')}</span></span>
 						</span>
 						<span class="ports" aria-hidden="true">
@@ -241,11 +241,17 @@ const portLit = (device: number, port: number) => (device * 3 + port * 5) % 7 < 
 		overflow: hidden;
 		font-family: var(--font-ui);
 		font-size: 1.05rem;
+		font-weight: 600;
 		letter-spacing: -0.01em;
 		line-height: 1.25;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		transition: color 160ms var(--ease-out);
+		transition: color var(--dur-hover) var(--ease-out);
+	}
+
+	.device-arrow {
+		color: var(--board-muted);
+		font-size: 0.85em;
 	}
 
 	.device-host {

@@ -82,6 +82,7 @@ export interface UiCopy {
   };
   about: {
     title: string;
+    description: string;
     work: string;
     projects: string;
     education: string;
@@ -99,6 +100,7 @@ export interface UiCopy {
     title: string;
     description: string;
     terminal: string;
+    unreachable: string;
   };
   accessibility: {
     skipToContent: string;
@@ -201,6 +203,7 @@ const uiCopy: Record<Locale, UiCopy> = {
     },
     about: {
       title: 'Founder, developer, and student in Tokyo.',
+      description: 'Founder of JianyueLab, developer and translator, based in Tokyo.',
       work: 'Work experience',
       projects: 'Projects',
       education: 'Education',
@@ -218,6 +221,7 @@ const uiCopy: Record<Locale, UiCopy> = {
       title: 'Page not found',
       description: 'The page you requested does not exist.',
       terminal: 'HTTP request for this page returning 404',
+      unreachable: 'no route',
     },
     accessibility: {
       skipToContent: 'Skip to content',
@@ -318,6 +322,7 @@ const uiCopy: Record<Locale, UiCopy> = {
     },
     about: {
       title: '東京で学び、つくり、事業を育てています。',
+      description: 'JianyueLab 創業者。東京を拠点に、開発と翻訳をしています。',
       work: '職歴',
       projects: 'プロジェクト',
       education: '学歴',
@@ -335,6 +340,7 @@ const uiCopy: Record<Locale, UiCopy> = {
       title: 'ページが見つかりません',
       description: 'お探しのページは存在しません。',
       terminal: 'このページへの HTTP リクエストが 404 を返す様子',
+      unreachable: 'ルートなし',
     },
     accessibility: {
       skipToContent: '本文へ移動',
@@ -435,6 +441,7 @@ const uiCopy: Record<Locale, UiCopy> = {
     },
     about: {
       title: '在东京学习、创造并经营事业。',
+      description: 'JianyueLab 创始人，开发者与译者，现居东京。',
       work: '工作经历',
       projects: '项目经历',
       education: '教育',
@@ -452,6 +459,7 @@ const uiCopy: Record<Locale, UiCopy> = {
       title: '页面未找到',
       description: '你访问的页面不存在。',
       terminal: '请求本页面时返回 404 的 HTTP 响应',
+      unreachable: '无路由',
     },
     accessibility: {
       skipToContent: '跳到正文',

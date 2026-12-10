@@ -46,15 +46,17 @@ const [applyBefore, applyAfter = ''] = copy.links.applyIntroduction.split('{emai
 		{
 			linkGroups.map((group) => (
 				<section class="link-group" aria-labelledby={`links-${group.id}`}>
-					<h2 id={`links-${group.id}`} data-reveal="heading">{copy.links.groups[group.id]}</h2>
+					<div class="section-heading">
+						<h2 id={`links-${group.id}`} data-reveal="heading">{copy.links.groups[group.id]}</h2>
+					</div>
 					<ul class="link-grid">
 						{group.links.map((link) => (
 							<li data-reveal>
 								<a
-									class="link-card surface"
+									class="link-card surface card-link"
 									href={link.url}
 									target="_blank"
-									rel="noopener"
+									rel="noopener noreferrer"
 								>
 									<span class="link-name">
 										{link.name}
@@ -62,7 +64,7 @@ const [applyBefore, applyAfter = ''] = copy.links.applyIntroduction.split('{emai
 										<span class="sr-only">({copy.links.visit})</span>
 									</span>
 									{'description' in link && <span class="link-description">{link.description}</span>}
-									<span class="link-host meta"><span class="scheme">{new URL(link.url).protocol}//</span>{linkHost(link.url)}</span>
+									<span class="link-host"><span class="scheme">{new URL(link.url).protocol}//</span>{linkHost(link.url)}</span>
 								</a>
 							</li>
 						))}
@@ -72,30 +74,36 @@ const [applyBefore, applyAfter = ''] = copy.links.applyIntroduction.split('{emai
 		}
 
 		<section class="link-group" aria-labelledby="links-this-site">
-			<h2 id="links-this-site" data-reveal="heading">{copy.links.thisSite}</h2>
-			<div class="site-card surface" data-reveal>
-				<img class="site-avatar" src="/apple-touch-icon.png" width="72" height="72" alt="" loading="lazy" />
+			<div class="section-heading">
+				<h2 id="links-this-site" data-reveal="heading">{copy.links.thisSite}</h2>
+			</div>
+			<div class="site-card surface">
+				<img class="site-avatar" src="/apple-touch-icon.png" width="72" height="72" alt="" loading="lazy" data-reveal />
 				<div>
-					<p class="site-intro meta">{copy.links.thisSiteIntroduction}</p>
+					<p class="site-intro meta" data-reveal>{copy.links.thisSiteIntroduction}</p>
 					<CodeWindow filename="link.yml" label={copy.links.thisSite} lines={siteYaml} copyable />
 				</div>
 			</div>
 		</section>
 
-		<div class="link-notes" data-reveal>
+		<div class="link-notes">
 			<section aria-labelledby="links-guidelines">
-				<h2 id="links-guidelines">{copy.links.guidelines}</h2>
+				<div class="section-heading">
+					<h2 id="links-guidelines" data-reveal="heading">{copy.links.guidelines}</h2>
+				</div>
 				<ol class="checklist">
-					{copy.links.guidelineItems.map((item) => <li>{item}</li>)}
+					{copy.links.guidelineItems.map((item) => <li data-reveal>{item}</li>)}
 				</ol>
 			</section>
 			<section aria-labelledby="links-apply">
-				<h2 id="links-apply">{copy.links.apply}</h2>
-				<p>
+				<div class="section-heading">
+					<h2 id="links-apply" data-reveal="heading">{copy.links.apply}</h2>
+				</div>
+				<p data-reveal>
 					{applyBefore}<a href={`mailto:${siteLinkCard.email}`}>{siteLinkCard.email}</a>{applyAfter}
 				</p>
 				<ol class="checklist">
-					{copy.links.applyItems.map((item) => <li>{item}</li>)}
+					{copy.links.applyItems.map((item) => <li data-reveal>{item}</li>)}
 				</ol>
 			</section>
 		</div>
@@ -103,14 +111,9 @@ const [applyBefore, applyAfter = ''] = copy.links.applyIntroduction.split('{emai
 </SiteLayout>
 
 <style>
-	.link-group {
-		padding-block: clamp(1.75rem, 4vw, 3rem);
-		border-top: 1px solid var(--border);
-	}
-
-	h2 {
-		margin: 0 0 1.25rem;
-		font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+	.link-group,
+	.link-notes {
+		margin-bottom: var(--space-section);
 	}
 
 	.link-grid {
@@ -128,13 +131,6 @@ const [applyBefore, applyAfter = ''] = copy.links.applyIntroduction.split('{emai
 		flex-direction: column;
 		gap: 0.45rem;
 		padding: 1.15rem 1.25rem;
-		color: var(--text);
-		text-decoration: none;
-		transition: border-color 160ms ease-out;
-	}
-
-	.link-card:hover {
-		border-color: var(--accent);
 	}
 
 	.link-name {
@@ -142,31 +138,32 @@ const [applyBefore, applyAfter = ''] = copy.links.applyIntroduction.split('{emai
 		justify-content: space-between;
 		gap: 0.75rem;
 		font-size: 1.1rem;
-		font-weight: 700;
+		font-weight: 600;
 	}
 
 	.link-arrow {
 		color: var(--text-muted);
-		transition: transform 160ms var(--ease-out);
-	}
-
-	.link-card:hover .link-arrow {
-		color: var(--accent-strong);
+		transition:
+			color var(--dur-hover) var(--ease-out),
+			transform var(--dur-hover) var(--ease-out);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		.link-card:hover .link-arrow {
+			color: var(--accent-strong);
 			transform: translate(2px, -2px);
 		}
 	}
 
 	.link-description {
 		color: var(--text-muted);
-		font-family: var(--font-reading);
+		font-family: var(--font-ui);
 	}
 
 	.link-host {
 		margin-top: auto;
+		color: var(--text-muted);
+		font-family: var(--font-ui);
 		font-size: 0.8rem;
 		overflow-wrap: anywhere;
 	}
@@ -195,15 +192,13 @@ const [applyBefore, applyAfter = ''] = copy.links.applyIntroduction.split('{emai
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: clamp(1.5rem, 4vw, 4rem);
-		padding-block: clamp(1.75rem, 4vw, 3rem);
-		border-top: 1px solid var(--border);
 	}
 
 	.link-notes p,
 	.link-notes ol {
 		margin: 0 0 0.75rem;
 		color: var(--text-muted);
-		font-family: var(--font-reading);
+		font-family: var(--font-ui);
 	}
 
 	.link-notes a {
@@ -232,11 +227,11 @@ const [applyBefore, applyAfter = ''] = copy.links.applyIntroduction.split('{emai
 
 	.checklist li::before {
 		content: counter(checklist, decimal-leading-zero);
-		padding-top: 0.2em;
-		color: var(--accent-strong);
-		font-family: var(--font-mono);
-		font-size: 0.78rem;
-		font-weight: 700;
+		padding-top: 0.15em;
+		color: var(--text-faint);
+		font-family: var(--font-ui);
+		font-size: var(--text-label);
+		font-variant-numeric: tabular-nums;
 	}
 
 	@media (max-width: 720px) {

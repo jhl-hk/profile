@@ -63,7 +63,7 @@ const menuId = 'language-menu';
 							title={isFallback ? fallbackContext : undefined}
 							data-fallback={isFallback ? '' : undefined}
 						>
-							<span class="label">{localeLabels[targetLocale]}</span>
+							<span class="name">{localeLabels[targetLocale]}</span>
 							<span class="code" aria-hidden="true">{targetLocale.toUpperCase()}</span>
 							{isFallback && <span class="sr-only"> — {fallbackContext}</span>}
 						</a>
@@ -159,11 +159,11 @@ const menuId = 'language-menu';
 		border-radius: var(--radius-pill);
 		background: var(--surface-raised);
 		color: var(--text);
-		font-size: 0.7rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
+		font-family: var(--font-ui);
+		font-size: 0.75rem;
+		font-weight: 600;
 		cursor: pointer;
-		transition: transform 120ms var(--ease-out);
+		transition: transform var(--dur-hover) var(--ease-out);
 	}
 
 	.language-trigger:active {
@@ -184,7 +184,7 @@ const menuId = 'language-menu';
 		width: 0.85rem;
 		height: 0.85rem;
 		color: var(--text-muted);
-		transition: transform 160ms ease;
+		transition: transform var(--dur-hover) var(--ease-out);
 	}
 
 	.language-trigger[aria-expanded='true'] .chevron {
@@ -220,29 +220,34 @@ const menuId = 'language-menu';
 		padding: 0 0.75rem;
 		border-radius: var(--radius-small);
 		color: var(--text-muted);
+		font-family: var(--font-ui);
 		font-size: 0.88rem;
 		text-decoration: none;
+		transition:
+			background-color var(--dur-hover) var(--ease-out),
+			color var(--dur-hover) var(--ease-out);
 	}
 
-	.language-menu a:hover,
-	.language-menu a:focus-visible {
+	.language-menu a:focus-visible,
+	.language-menu a[aria-current='page'] {
 		background: var(--surface-muted);
 		color: var(--text);
 	}
 
-	.language-menu a[aria-current='page'] {
-		color: var(--text);
-		font-weight: 700;
+	@media (hover: hover) and (pointer: fine) {
+		.language-menu a:hover {
+			background: var(--surface-muted);
+			color: var(--text);
+		}
 	}
 
 	.language-menu .code {
 		color: var(--text-muted);
-		font-size: 0.68rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
+		font-size: 0.75rem;
+		font-weight: 600;
 	}
 
-	.language-menu a[data-fallback] .label {
+	.language-menu a[data-fallback] .name {
 		text-decoration: underline dotted;
 		text-underline-offset: 0.18em;
 	}

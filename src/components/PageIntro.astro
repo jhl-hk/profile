@@ -24,7 +24,7 @@ const { locale, hop, eyebrow, title, description } = Astro.props;
 <style>
 	.page-intro {
 		max-width: 52rem;
-		margin-bottom: clamp(3rem, 8vw, 6rem);
+		margin-bottom: var(--space-section);
 	}
 
 	h1 {
@@ -32,10 +32,9 @@ const { locale, hop, eyebrow, title, description } = Astro.props;
 	}
 
 	.description {
-		max-width: 42rem;
 		margin: 0;
 		color: var(--text-muted);
-		font-family: var(--font-reading);
-		font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+		font-family: var(--font-ui);
+		font-size: var(--text-lead);
 	}
 </style>

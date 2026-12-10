@@ -30,7 +30,9 @@ const formatPeriod = (value: string) => {
 ---
 
 <section class="timeline-section">
-	<h2 data-reveal="heading">{title}</h2>
+	<div class="section-heading">
+		<h2 data-reveal="heading">{title}</h2>
+	</div>
 	<ol class="timeline">
 		{
 			sortedRecords.map((record) => {
@@ -65,13 +67,7 @@ const formatPeriod = (value: string) => {
 
 <style>
 	.timeline-section {
-		padding-block: clamp(2.5rem, 6vw, 5rem);
-		border-top: 1px solid var(--border);
-	}
-
-	.timeline-section > h2 {
-		margin-bottom: 1.25rem;
-		font-size: clamp(1.6rem, 3vw, 2.4rem);
+		margin-bottom: var(--space-section);
 	}
 
 	.timeline {
@@ -84,7 +80,7 @@ const formatPeriod = (value: string) => {
 		display: grid;
 		grid-template-columns: minmax(9rem, 0.55fr) minmax(16rem, 1.45fr);
 		gap: clamp(1rem, 4vw, 3.5rem);
-		padding-block: 1.5rem;
+		padding-block: var(--space-row);
 		border-top: 1px solid var(--border);
 	}
 
@@ -99,7 +95,7 @@ const formatPeriod = (value: string) => {
 
 	h3 {
 		margin: 0 0 0.25rem;
-		font-size: 1.18rem;
+		font-size: var(--h3-card);
 	}
 
 	.timeline-organisation {
@@ -112,7 +108,7 @@ const formatPeriod = (value: string) => {
 		max-width: 42rem;
 		margin: 0;
 		color: var(--text-muted);
-		font-family: var(--font-reading);
+		font-family: var(--font-ui);
 	}
 
 	@media (max-width: 640px) {
@@ -148,7 +144,7 @@ const formatPeriod = (value: string) => {
 		content: '';
 		position: absolute;
 		top: calc(0.4rem + 12px);
-		bottom: -1.5rem;
+		bottom: calc(var(--space-row) * -1);
 		left: calc(0.25rem + 3.5px);
 		width: 1px;
 		background: var(--border);
