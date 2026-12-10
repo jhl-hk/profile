@@ -24,11 +24,12 @@ const url = new URL(project.url);
 			<span class="status-board board-surface" aria-hidden="true"><span class="lamp"></span><Flaps text={status} /></span>
 		</p>
 		<h2>{project.name}</h2>
+		<p class="project-role">{projectCopy.role} · {project.since}–</p>
 	</div>
 	<div class="project-copy">
 		<p>{projectCopy.description}</p>
 		<ul class="project-tags" aria-label={copy.tags}>
-			{project.tags.map((tag) => <li class="chip">{tag}</li>)}
+			{projectCopy.highlights.map((highlight) => <li class="chip">{highlight}</li>)}
 		</ul>
 		<p class="project-host meta"><span class="scheme">{url.protocol}//</span>{linkHost(project.url)}</p>
 	</div>
@@ -57,6 +58,12 @@ const url = new URL(project.url);
 	.project-heading h2 {
 		margin: 0;
 		font-size: var(--h3-card);
+	}
+
+	.project-role {
+		margin: 0.35rem 0 0;
+		color: var(--text-muted);
+		font-size: 0.9rem;
 	}
 
 	.project-status {

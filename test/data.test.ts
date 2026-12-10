@@ -104,7 +104,6 @@ describe('localized site data', () => {
       zh: { location: '英国' },
     });
     expect(jianyueLab?.copy.en.description).toContain('RIPE NCC');
-    expect(jianyueLab?.copy.en.description).toContain('ARIN');
 
     expect(hangzhouSiliconBasedAgile).toMatchObject({
       start: '2026-04',

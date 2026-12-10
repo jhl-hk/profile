@@ -100,9 +100,9 @@ export const profile = {
       start: '2025-12',
       end: null,
       copy: {
-        en: { title: 'Founder & CEO', location: 'United Kingdom', description: 'Network infrastructure and cloud-computing startup; a RIPE NCC Local Internet Registry and ARIN member.' },
-        ja: { title: '創業者・CEO', location: 'イギリス', description: 'ネットワークインフラとクラウドコンピューティングのスタートアップ。RIPE NCC の Local Internet Registry であり、ARIN の会員。' },
-        zh: { title: '创始人兼 CEO', location: '英国', description: '网络基础设施与云计算初创企业；RIPE NCC 本地互联网注册机构（LIR）及 ARIN 会员。' },
+        en: { title: 'Founder & CEO', location: 'United Kingdom', description: 'Telecommunications and computing company; a RIPE NCC member and sponsoring LIR.' },
+        ja: { title: '創業者・CEO', location: 'イギリス', description: '通信とコンピューティングの企業。RIPE NCC メンバーであり、スポンサリング LIR。' },
+        zh: { title: '创始人兼 CEO', location: '英国', description: '通信与计算公司；RIPE NCC 会员及赞助 LIR。' },
       },
     },
     {
