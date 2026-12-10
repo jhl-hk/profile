@@ -34,22 +34,6 @@ export default defineConfig({
 	fonts: [
 		{
 			provider: fontProviders.local(),
-			name: 'Inter',
-			cssVariable: '--font-inter',
-			fallbacks: ['sans-serif'],
-			options: {
-				variants: [
-					{
-						src: ['./src/assets/fonts/inter-latin-wght-normal.woff2'],
-						weight: '100 900',
-						style: 'normal',
-						display: 'swap',
-					},
-				],
-			},
-		},
-		{
-			provider: fontProviders.local(),
 			name: 'JetBrains Mono',
 			cssVariable: '--font-jetbrains-mono',
 			fallbacks: ['monospace'],

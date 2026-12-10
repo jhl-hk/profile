@@ -10,7 +10,8 @@
 	--accent-strong: #8a5300;
 	--code-string: #4f6b22;
 	--focus: #b0700f;
-	--font-ui: -apple-system, BlinkMacSystemFont, var(--font-inter), "Hiragino Sans", "Noto Sans JP", "Noto Sans SC", sans-serif;
+	/* One family for all text: interface and content share the serif. Mono only for code. */
+	--font-ui: var(--font-source-serif), "Iowan Old Style", "Yu Mincho", "Noto Serif JP", "Noto Serif SC", Georgia, serif;
 	--font-reading: var(--font-source-serif), "Iowan Old Style", "Yu Mincho", "Noto Serif JP", "Noto Serif SC", Georgia, serif;
 	--font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo, monospace;
 	--page-width: 1080px;
@@ -50,7 +51,7 @@
 
 :root:lang(zh),
 :lang(zh) {
-	--font-ui: -apple-system, BlinkMacSystemFont, var(--font-inter), "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+	--font-ui: var(--font-source-serif), "Iowan Old Style", "Songti SC", "Noto Serif SC", Georgia, serif;
 	--font-reading: var(--font-source-serif), "Iowan Old Style", "Songti SC", "Noto Serif SC", Georgia, serif;
 }
 
@@ -123,12 +124,13 @@ h5,
 h6 {
 	margin-block: 0 0.6em;
 	color: var(--text);
-	/* Serif display, Anthropic-style: light weight, gentle tracking. */
+	/* Serif display at a fixed text-like optical size: even stroke contrast that sits beside the sans. */
 	font-family: var(--font-reading);
-	font-optical-sizing: auto;
-	font-weight: 400;
+	font-optical-sizing: none;
+	font-variation-settings: 'opsz' 20;
+	font-weight: 500;
 	line-height: 1.1;
-	letter-spacing: -0.015em;
+	letter-spacing: -0.02em;
 	text-wrap: balance;
 }
 
@@ -139,7 +141,7 @@ h6 {
 }
 
 h1 {
-	font-size: clamp(2.5rem, 8vw, 5.75rem);
+	font-size: clamp(2.4rem, 6.5vw, 4.75rem);
 }
 
 h2 {
@@ -495,7 +497,7 @@ table {
 .embed-card-title {
 	color: var(--accent-strong);
 	font-size: 1rem;
-	font-weight: 700;
+	font-weight: 600;
 	overflow-wrap: anywhere;
 }
 

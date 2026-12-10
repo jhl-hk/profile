@@ -89,7 +89,6 @@ const portLit = (device: number, port: number) => (device * 3 + port * 5) % 7 < 
 		color: var(--board-muted);
 		font-size: 0.58rem;
 		font-weight: 400;
-		letter-spacing: 0.06em;
 		opacity: 0.7;
 	}
 
@@ -202,7 +201,6 @@ const portLit = (device: number, port: number) => (device * 3 + port * 5) % 7 < 
 		color: var(--board-muted);
 		font-size: 0.5rem;
 		font-weight: 400;
-		letter-spacing: 0.1em;
 	}
 
 	.lamp,
@@ -239,10 +237,10 @@ const portLit = (device: number, port: number) => (device * 3 + port * 5) % 7 < 
 
 	.device-name {
 		overflow: hidden;
-		font-family: var(--font-ui);
-		font-size: 1.05rem;
-		font-weight: 600;
-		letter-spacing: -0.01em;
+		/* Item title: same serif as post and project titles. */
+		font-family: var(--font-reading);
+		font-size: 1.2rem;
+		font-weight: 500;
 		line-height: 1.25;
 		text-overflow: ellipsis;
 		white-space: nowrap;
