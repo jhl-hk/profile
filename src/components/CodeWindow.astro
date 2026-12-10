@@ -13,7 +13,7 @@ interface Props {
 const { filename, label, lines, copyable = false } = Astro.props;
 ---
 
-<figure class="code-window" aria-label={label} data-reveal="lines">
+<figure class="code-window" aria-label={label} data-reveal>
 	<figcaption class="code-header">
 		<span>{filename}</span>
 		{copyable && <button type="button" class="code-copy" hidden data-code-copy></button>}

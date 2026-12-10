@@ -46,13 +46,12 @@ const [applyBefore, applyAfter = ''] = copy.links.applyIntroduction.split('{emai
 		{
 			linkGroups.map((group) => (
 				<section class="link-group" aria-labelledby={`links-${group.id}`}>
-					<h2 id={`links-${group.id}`} data-scroll-heading>{copy.links.groups[group.id]}</h2>
+					<h2 id={`links-${group.id}`} data-reveal="heading">{copy.links.groups[group.id]}</h2>
 					<ul class="link-grid">
 						{group.links.map((link) => (
 							<li data-reveal>
 								<a
 									class="link-card surface"
-									data-tilt
 									href={link.url}
 									target="_blank"
 									rel="noopener"
@@ -73,7 +72,7 @@ const [applyBefore, applyAfter = ''] = copy.links.applyIntroduction.split('{emai
 		}
 
 		<section class="link-group" aria-labelledby="links-this-site">
-			<h2 id="links-this-site" data-scroll-heading>{copy.links.thisSite}</h2>
+			<h2 id="links-this-site" data-reveal="heading">{copy.links.thisSite}</h2>
 			<div class="site-card surface" data-reveal>
 				<img class="site-avatar" src="/apple-touch-icon.png" width="72" height="72" alt="" loading="lazy" />
 				<div>
@@ -121,10 +120,6 @@ const [applyBefore, applyAfter = ''] = copy.links.applyIntroduction.split('{emai
 		margin: 0;
 		padding: 0;
 		list-style: none;
-	}
-
-	.link-grid li {
-		perspective: 800px;
 	}
 
 	.link-card {

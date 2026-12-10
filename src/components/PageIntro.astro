@@ -17,7 +17,7 @@ const { locale, hop, eyebrow, title, description } = Astro.props;
 <header class="page-intro">
 	<TraceBreadcrumb locale={locale} hops={[{ label: hop }]} />
 	<p class="eyebrow" data-reveal>{eyebrow}</p>
-	<h1 data-reveal>{title}</h1>
+	<h1 data-reveal="heading">{title}</h1>
 	{description && <p class="description" data-reveal>{description}</p>}
 </header>
 

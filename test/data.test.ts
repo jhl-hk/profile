@@ -14,8 +14,6 @@ describe('localized site data', () => {
       expect(getUiCopy(locale).accessibility.languageSwitcher.length).toBeGreaterThan(0);
       expect(getUiCopy(locale).accessibility.socialLinks.length).toBeGreaterThan(0);
       expect(getUiCopy(locale).accessibility.translationUnavailable.length).toBeGreaterThan(0);
-      expect(getUiCopy(locale).home.currentRole.length).toBeGreaterThan(0);
-      expect(getUiCopy(locale).home.basedIn.length).toBeGreaterThan(0);
       expect(getUiCopy(locale).home.recentWriting.length).toBeGreaterThan(0);
       expect(getUiCopy(locale).projects.active.length).toBeGreaterThan(0);
       expect(getUiCopy(locale).projects.externalProject.length).toBeGreaterThan(0);

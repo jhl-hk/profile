@@ -55,14 +55,14 @@ const pathname = localizedPath(locale, '/about/');
 		<ProfileTimeline locale={locale} title={copy.about.education} records={profile.education} />
 
 		<section class="profile-details" aria-labelledby="interests-title" data-reveal>
-			<h2 id="interests-title" data-scroll-heading>{copy.about.interests}</h2>
+			<h2 id="interests-title" data-reveal="heading">{copy.about.interests}</h2>
 			<ul class="interests">
 				{interests.map((interest) => <li>{interest.copy[locale].label}</li>)}
 			</ul>
 		</section>
 
 		<section class="profile-details" aria-labelledby="skills-title" data-reveal>
-			<h2 id="skills-title" data-scroll-heading>{copy.about.skills}</h2>
+			<h2 id="skills-title" data-reveal="heading">{copy.about.skills}</h2>
 			<div class="skill-grid">
 				<div class="skill-technical">
 					<h3>{copy.about.technical}</h3>
@@ -104,7 +104,7 @@ const pathname = localizedPath(locale, '/about/');
 		</section>
 
 		<section class="profile-details" aria-labelledby="certifications-title" data-reveal>
-			<h2 id="certifications-title" data-scroll-heading>{copy.about.certifications}</h2>
+			<h2 id="certifications-title" data-reveal="heading">{copy.about.certifications}</h2>
 			<ul class="certifications">
 				{profile.certifications.map((certification) => (
 					<li><strong>{certification.copy[locale].name}</strong><span>{certification.issuer}</span></li>
@@ -232,7 +232,7 @@ const pathname = localizedPath(locale, '/about/');
 		border: 1px solid var(--border);
 		border-radius: var(--radius-pill);
 		background: var(--surface-raised);
-		font-family: var(--font-mono);
+		font-family: var(--font-ui);
 		font-size: 0.85rem;
 		transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out);
 	}

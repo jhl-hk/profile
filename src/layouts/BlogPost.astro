@@ -43,7 +43,7 @@ const showTableOfContents = headings.length >= 2;
 			<TraceBreadcrumb locale={locale} hops={[{ label: 'blog', href: localizedPath(locale, '/blog/') }, { label: postSlug(post) }]} />
 			<FlightStrip date={post.data.pubDate} readingMinutes={readingMinutes} locale={locale} />
 			{post.data.sample && <p class="sample-line" data-reveal><span class="sample-badge">{copy.sample}</span></p>}
-			<h1 data-reveal>{post.data.title}</h1>
+			<h1 data-reveal="heading">{post.data.title}</h1>
 			<p class="description" data-reveal>{post.data.description}</p>
 			{
 				post.data.updatedDate && (
@@ -238,10 +238,9 @@ const showTableOfContents = headings.length >= 2;
 	.table-of-contents h2 {
 		margin-bottom: 0.9rem;
 		color: var(--text-muted);
-		font-family: var(--font-mono);
-		font-size: 0.7rem;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
+		font-family: var(--font-ui);
+		font-size: 0.85rem;
+		font-weight: 600;
 	}
 
 	/* Flight plan: headings are waypoints on a route line. */
@@ -386,10 +385,9 @@ const showTableOfContents = headings.length >= 2;
 	.post-navigation span {
 		margin-bottom: 0.35rem;
 		color: var(--text-faint);
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		font-family: var(--font-ui);
+		font-size: 0.8rem;
+		font-weight: 600;
 	}
 
 	.post-navigation .next {

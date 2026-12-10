@@ -23,7 +23,7 @@ const copy = getUiCopy(locale);
 >
 	<section class="not-found page-shell">
 		<p class="error-code" aria-hidden="true" data-reveal="flaps"><span class="error-board board-surface"><Flaps text="404" /></span></p>
-		<h1 data-reveal>{copy.notFound.title}</h1>
+		<h1 data-reveal="heading">{copy.notFound.title}</h1>
 		<p data-reveal>{copy.notFound.description}</p>
 		<NotFoundTerminal locale={locale} />
 		<a href={localizedPath(locale)} data-reveal>{copy.actions.backHome}</a>

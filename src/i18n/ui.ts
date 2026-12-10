@@ -22,11 +22,7 @@ export interface UiCopy {
     eyebrow: string;
     introduction: string;
     featuredProjects: string;
-    currentRole: string;
-    basedIn: string;
     recentWriting: string;
-    profileSnippet: string;
-    stats: { posts: string; projects: string; languages: string; activeRoles: string };
     board: {
       title: string;
       date: string;
@@ -140,11 +136,7 @@ const uiCopy: Record<Locale, UiCopy> = {
       eyebrow: 'Hello, I am',
       introduction: 'A founder and web developer based in Tokyo.',
       featuredProjects: 'Featured projects',
-      currentRole: 'Current role',
-      basedIn: 'Based in',
       recentWriting: 'Recent writing',
-      profileSnippet: 'Profile, written as a TypeScript object',
-      stats: { posts: 'Posts', projects: 'Projects', languages: 'Languages', activeRoles: 'Active roles' },
       board: {
         title: 'Departures',
         date: 'Date',
@@ -261,11 +253,7 @@ const uiCopy: Record<Locale, UiCopy> = {
       eyebrow: 'こんにちは、私は',
       introduction: '東京を拠点に活動する起業家・Web 開発者です。',
       featuredProjects: '注目のプロジェクト',
-      currentRole: '現在の役割',
-      basedIn: '拠点',
       recentWriting: '最近の執筆',
-      profileSnippet: 'TypeScript オブジェクトで書いたプロフィール',
-      stats: { posts: '記事', projects: 'プロジェクト', languages: '言語', activeRoles: '現在の役職' },
       board: {
         title: '出発',
         date: '日付',
@@ -382,11 +370,7 @@ const uiCopy: Record<Locale, UiCopy> = {
       eyebrow: '你好，我是',
       introduction: '一名常驻东京的创业者和 Web 开发者。',
       featuredProjects: '重点项目',
-      currentRole: '当前职务',
-      basedIn: '所在地',
       recentWriting: '近期文章',
-      profileSnippet: '用 TypeScript 对象写成的个人简介',
-      stats: { posts: '文章', projects: '项目', languages: '语言', activeRoles: '在任职务' },
       board: {
         title: '出发',
         date: '日期',

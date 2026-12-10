@@ -10,7 +10,8 @@
 	--accent-strong: #8a5300;
 	--code-string: #4f6b22;
 	--focus: #b0700f;
-	--font-ui: var(--font-atkinson), "Noto Sans", "Noto Sans JP", "Noto Sans SC", sans-serif;
+	--font-ui: -apple-system, BlinkMacSystemFont, var(--font-inter), "Hiragino Sans", "Noto Sans JP", "Noto Sans SC", sans-serif;
+	--font-display: var(--font-source-serif), "Iowan Old Style", "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif SC", Georgia, serif;
 	--font-reading: var(--font-source-serif), "Iowan Old Style", "Yu Mincho", "Noto Serif JP", "Noto Serif SC", Georgia, serif;
 	--font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo, monospace;
 	--page-width: 1080px;
@@ -20,8 +21,7 @@
 	--radius-pill: 999px;
 	--shadow-whisper: 0 1rem 3rem rgba(48, 43, 38, 0.06);
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-	--chart-line: rgba(48, 43, 38, 0.07);
-	--chart-dot: rgba(48, 43, 38, 0.12);
+	--ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
 	color-scheme: light;
 }
 
@@ -37,14 +37,13 @@
 	--accent-strong: #f4c16f;
 	--code-string: #a9c47f;
 	--shadow-whisper: 0 1rem 3rem rgba(0, 0, 0, 0.14);
-	--chart-line: rgba(255, 255, 255, 0.05);
-	--chart-dot: rgba(255, 255, 255, 0.09);
 	color-scheme: dark;
 }
 
 :root:lang(zh),
 :lang(zh) {
-	--font-ui: var(--font-atkinson), "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+	--font-ui: -apple-system, BlinkMacSystemFont, var(--font-inter), "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+	--font-display: var(--font-source-serif), "Iowan Old Style", "Songti SC", "Noto Serif SC", Georgia, serif;
 	--font-reading: var(--font-source-serif), "Iowan Old Style", "Songti SC", "Noto Serif SC", Georgia, serif;
 }
 
@@ -117,10 +116,11 @@ h5,
 h6 {
 	margin-block: 0 0.65em;
 	color: var(--text);
-	font-family: var(--font-ui);
-	font-weight: 700;
-	line-height: 1.1;
-	letter-spacing: -0.025em;
+	font-family: var(--font-display);
+	font-optical-sizing: auto;
+	font-weight: 500;
+	line-height: 1.08;
+	letter-spacing: -0.02em;
 	text-wrap: balance;
 }
 
@@ -562,14 +562,13 @@ textarea {
 }
 
 .eyebrow {
-	margin: 0 0 0.8rem;
+	margin: 0 0 0.75rem;
 	color: var(--accent-strong);
-	font-family: var(--font-mono);
-	font-size: 0.72rem;
-	font-weight: 700;
-	letter-spacing: 0.14em;
+	font-family: var(--font-ui);
+	font-size: 0.9rem;
+	font-weight: 600;
+	letter-spacing: -0.005em;
 	line-height: 1.4;
-	text-transform: uppercase;
 }
 
 .surface {
@@ -591,10 +590,14 @@ textarea {
 
 .meta {
 	color: var(--text-muted);
-	font-family: var(--font-mono);
-	font-size: 0.78rem;
+	font-family: var(--font-ui);
+	font-size: 0.85rem;
 	font-variant-numeric: tabular-nums;
-	letter-spacing: 0.01em;
+}
+
+.meta .flight {
+	font-family: var(--font-mono);
+	font-size: 0.92em;
 }
 
 .sr-only {
@@ -630,6 +633,13 @@ textarea {
 :root[data-motion='pending'] [data-reveal] {
 	opacity: 0;
 	animation: reveal-fallback 0s 2s forwards;
+}
+
+/* Clip wrapper around each split heading line; extends below the line box so descenders show. */
+[data-reveal='heading'] span:has(> [data-line]) {
+	display: block;
+	padding-bottom: 0.18em;
+	margin-bottom: -0.18em;
 }
 
 @keyframes reveal-fallback {

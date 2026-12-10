@@ -72,10 +72,6 @@ export async function assertDistOutput(
 			html.includes(`rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${localizedPath(defaultLocale)}"`),
 			`Home x-default hreflang for ${locale}`,
 		);
-		assert(
-			includesHtmlText(html, profileCopy.role) && includesHtmlText(html, profileCopy.location),
-			`Profile copy for ${locale} Home`,
-		);
 		const aboutHtml = await Bun.file(join(distDirectory, outputPath(localizedPath(locale, '/about/')))).text();
 		assert(
 			includesHtmlText(aboutHtml, profileCopy.role) && includesHtmlText(aboutHtml, profileCopy.location),

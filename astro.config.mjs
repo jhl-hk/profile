@@ -34,20 +34,14 @@ export default defineConfig({
 	fonts: [
 		{
 			provider: fontProviders.local(),
-			name: 'Atkinson',
-			cssVariable: '--font-atkinson',
+			name: 'Inter',
+			cssVariable: '--font-inter',
 			fallbacks: ['sans-serif'],
 			options: {
 				variants: [
 					{
-						src: ['./src/assets/fonts/atkinson-regular.woff'],
-						weight: 400,
-						style: 'normal',
-						display: 'swap',
-					},
-					{
-						src: ['./src/assets/fonts/atkinson-bold.woff'],
-						weight: 700,
+						src: ['./src/assets/fonts/inter-latin-wght-normal.woff2'],
+						weight: '100 900',
 						style: 'normal',
 						display: 'swap',
 					},
@@ -84,13 +78,13 @@ export default defineConfig({
 			options: {
 				variants: [
 					{
-						src: ['./src/assets/fonts/source-serif-4-latin-wght-normal.woff2'],
+						src: ['./src/assets/fonts/source-serif-4-latin-opsz-normal.woff2'],
 						weight: '200 900',
 						style: 'normal',
 						display: 'swap',
 					},
 					{
-						src: ['./src/assets/fonts/source-serif-4-latin-wght-italic.woff2'],
+						src: ['./src/assets/fonts/source-serif-4-latin-opsz-italic.woff2'],
 						weight: '200 900',
 						style: 'italic',
 						display: 'swap',
