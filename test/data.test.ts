@@ -40,18 +40,26 @@ describe('localized site data', () => {
   test('provides localized profile facts with stable identifiers', () => {
     expect(profile.interests.map((interest) => interest.id)).toEqual([
       'server-network-programming',
+      'internet-routing',
       'aviation',
+      'flight-simulation-networks',
+      'ai-agent-tooling',
     ]);
 
     expect(profile.skills.filter((skill) => skill.category === 'technical').map((skill) => skill.id)).toEqual(expect.arrayContaining([
-      'javascript',
-      'python',
+      'typescript',
       'go',
-      'java',
-      'svelte',
+      'rust',
+      'swift',
       'vue',
-      'nextjs',
+      'astro',
+      'bgp-routing',
     ]));
+
+    // Every technical skill belongs to a group the About page renders.
+    for (const skill of profile.skills.filter((skill) => skill.category === 'technical')) {
+      expect(['programming', 'web', 'native', 'infrastructure']).toContain(skill.group);
+    }
 
     const ceruleanAviationNetwork = profile.projects.find((record) => record.id === 'cerulean-aviation-network');
     const mcsManager = profile.projects.find((record) => record.id === 'mcsmanager');
@@ -74,7 +82,7 @@ describe('localized site data', () => {
       for (const interest of profile.interests) {
         expect(interest.copy[locale].label.length).toBeGreaterThan(0);
       }
-      for (const skill of profile.skills.filter((skill) => ['javascript', 'python', 'go', 'java', 'svelte', 'vue', 'nextjs'].includes(skill.id))) {
+      for (const skill of profile.skills) {
         expect(skill.copy[locale].label.length).toBeGreaterThan(0);
       }
     }

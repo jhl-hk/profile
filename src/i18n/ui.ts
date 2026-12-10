@@ -93,8 +93,10 @@ export interface UiCopy {
     business: string;
     technical: string;
     languages: string;
-    skillGroups: Record<'programming' | 'web' | 'infrastructure', string>;
+    skillGroups: Record<'programming' | 'web' | 'native' | 'infrastructure', string>;
     interests: string;
+    skillsAndInterests: string;
+    onThisPage: string;
     present: string;
   };
   notFound: {
@@ -215,8 +217,10 @@ const uiCopy: Record<Locale, UiCopy> = {
       business: 'Business',
       technical: 'Technical',
       languages: 'Languages',
-      skillGroups: { programming: 'Programming', web: 'Web', infrastructure: 'Infrastructure' },
+      skillGroups: { programming: 'Programming', web: 'Web', native: 'Native apps', infrastructure: 'Infrastructure' },
       interests: 'Interests',
+      skillsAndInterests: 'Skills & interests',
+      onThisPage: 'On this page',
       present: 'Present',
     },
     notFound: {
@@ -335,8 +339,10 @@ const uiCopy: Record<Locale, UiCopy> = {
       business: 'ビジネス',
       technical: '技術',
       languages: '言語',
-      skillGroups: { programming: 'プログラミング', web: 'Web', infrastructure: 'インフラ' },
+      skillGroups: { programming: 'プログラミング', web: 'Web', native: 'ネイティブアプリ', infrastructure: 'インフラ' },
       interests: '関心',
+      skillsAndInterests: 'スキルと関心',
+      onThisPage: 'このページ',
       present: '現在',
     },
     notFound: {
@@ -455,8 +461,10 @@ const uiCopy: Record<Locale, UiCopy> = {
       business: '商业',
       technical: '技术',
       languages: '语言',
-      skillGroups: { programming: '编程', web: 'Web', infrastructure: '基础设施' },
+      skillGroups: { programming: '编程', web: 'Web', native: '原生应用', infrastructure: '基础设施' },
       interests: '兴趣',
+      skillsAndInterests: '技能与兴趣',
+      onThisPage: '本页目录',
       present: '至今',
     },
     notFound: {

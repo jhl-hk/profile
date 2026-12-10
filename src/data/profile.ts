@@ -25,7 +25,7 @@ interface Skill {
   id: string;
   category: 'business' | 'technical' | 'language';
   /** Subgroup within `technical`. */
-  group?: 'programming' | 'web' | 'infrastructure';
+  group?: 'programming' | 'web' | 'native' | 'infrastructure';
   /** Language proficiency, 1 (elementary) to 5 (native). */
   level?: 1 | 2 | 3 | 4 | 5;
   copy: Localized<{ label: string; proficiency?: string }>;
@@ -189,7 +189,10 @@ export const profile = {
   ] satisfies readonly TimelineEntry[],
   interests: [
     { id: 'server-network-programming', copy: { en: { label: 'Server and network programming' }, ja: { label: 'サーバー・ネットワークプログラミング' }, zh: { label: '服务器与网络编程' } } },
+    { id: 'internet-routing', copy: { en: { label: 'Internet routing (BGP, DN42)' }, ja: { label: 'インターネットルーティング（BGP・DN42）' }, zh: { label: '互联网路由（BGP、DN42）' } } },
     { id: 'aviation', copy: { en: { label: 'Aviation' }, ja: { label: '航空' }, zh: { label: '航空' } } },
+    { id: 'flight-simulation-networks', copy: { en: { label: 'Flight simulation networks' }, ja: { label: 'フライトシミュレーションネットワーク' }, zh: { label: '模拟飞行网络' } } },
+    { id: 'ai-agent-tooling', copy: { en: { label: 'AI agent tooling (MCP)' }, ja: { label: 'AI エージェントツール（MCP）' }, zh: { label: 'AI 智能体工具（MCP）' } } },
   ] satisfies readonly Interest[],
   skills: [
     { id: 'startup-operations', category: 'business', copy: { en: { label: 'Startup operations' }, ja: { label: 'スタートアップ経営' }, zh: { label: '创业运营' } } },
@@ -197,14 +200,23 @@ export const profile = {
     { id: 'project-management', category: 'business', copy: { en: { label: 'Project management' }, ja: { label: 'プロジェクト管理' }, zh: { label: '项目管理' } } },
     { id: 'typescript', category: 'technical', group: 'programming', copy: { en: { label: 'TypeScript' }, ja: { label: 'TypeScript' }, zh: { label: 'TypeScript' } } },
     { id: 'javascript', category: 'technical', group: 'programming', copy: { en: { label: 'JavaScript' }, ja: { label: 'JavaScript' }, zh: { label: 'JavaScript' } } },
-    { id: 'python', category: 'technical', group: 'programming', copy: { en: { label: 'Python' }, ja: { label: 'Python' }, zh: { label: 'Python' } } },
     { id: 'go', category: 'technical', group: 'programming', copy: { en: { label: 'Go' }, ja: { label: 'Go' }, zh: { label: 'Go' } } },
-    { id: 'java', category: 'technical', group: 'programming', copy: { en: { label: 'Java' }, ja: { label: 'Java' }, zh: { label: 'Java' } } },
-    { id: 'web-development', category: 'technical', group: 'web', copy: { en: { label: 'Web development' }, ja: { label: 'Web 開発' }, zh: { label: 'Web 开发' } } },
-    { id: 'nextjs', category: 'technical', group: 'web', copy: { en: { label: 'Next.js' }, ja: { label: 'Next.js' }, zh: { label: 'Next.js' } } },
-    { id: 'svelte', category: 'technical', group: 'web', copy: { en: { label: 'Svelte' }, ja: { label: 'Svelte' }, zh: { label: 'Svelte' } } },
+    { id: 'rust', category: 'technical', group: 'programming', copy: { en: { label: 'Rust' }, ja: { label: 'Rust' }, zh: { label: 'Rust' } } },
+    { id: 'swift', category: 'technical', group: 'programming', copy: { en: { label: 'Swift' }, ja: { label: 'Swift' }, zh: { label: 'Swift' } } },
+    { id: 'python', category: 'technical', group: 'programming', copy: { en: { label: 'Python' }, ja: { label: 'Python' }, zh: { label: 'Python' } } },
+    { id: 'csharp', category: 'technical', group: 'programming', copy: { en: { label: 'C#' }, ja: { label: 'C#' }, zh: { label: 'C#' } } },
     { id: 'vue', category: 'technical', group: 'web', copy: { en: { label: 'Vue' }, ja: { label: 'Vue' }, zh: { label: 'Vue' } } },
+    { id: 'astro', category: 'technical', group: 'web', copy: { en: { label: 'Astro' }, ja: { label: 'Astro' }, zh: { label: 'Astro' } } },
+    { id: 'svelte', category: 'technical', group: 'web', copy: { en: { label: 'Svelte' }, ja: { label: 'Svelte' }, zh: { label: 'Svelte' } } },
     { id: 'mediawiki', category: 'technical', group: 'web', copy: { en: { label: 'MediaWiki' }, ja: { label: 'MediaWiki' }, zh: { label: 'MediaWiki' } } },
+    { id: 'design-systems', category: 'technical', group: 'web', copy: { en: { label: 'Design systems' }, ja: { label: 'デザインシステム' }, zh: { label: '设计系统' } } },
+    { id: 'macos-ios', category: 'technical', group: 'native', copy: { en: { label: 'macOS & iOS (SwiftUI)' }, ja: { label: 'macOS・iOS（SwiftUI）' }, zh: { label: 'macOS 与 iOS（SwiftUI）' } } },
+    { id: 'windows-desktop', category: 'technical', group: 'native', copy: { en: { label: 'Windows desktop (.NET)' }, ja: { label: 'Windows デスクトップ（.NET）' }, zh: { label: 'Windows 桌面（.NET）' } } },
+    { id: 'bgp-routing', category: 'technical', group: 'infrastructure', copy: { en: { label: 'BGP routing (BIRD)' }, ja: { label: 'BGP ルーティング（BIRD）' }, zh: { label: 'BGP 路由（BIRD）' } } },
+    { id: 'dns', category: 'technical', group: 'infrastructure', copy: { en: { label: 'DNS' }, ja: { label: 'DNS' }, zh: { label: 'DNS' } } },
+    { id: 'nix', category: 'technical', group: 'infrastructure', copy: { en: { label: 'Nix & NixOS' }, ja: { label: 'Nix・NixOS' }, zh: { label: 'Nix 与 NixOS' } } },
+    { id: 'kubernetes', category: 'technical', group: 'infrastructure', copy: { en: { label: 'Kubernetes (Talos)' }, ja: { label: 'Kubernetes（Talos）' }, zh: { label: 'Kubernetes（Talos）' } } },
+    { id: 'ci-cd', category: 'technical', group: 'infrastructure', copy: { en: { label: 'CI/CD (GitHub Actions)' }, ja: { label: 'CI/CD（GitHub Actions）' }, zh: { label: 'CI/CD（GitHub Actions）' } } },
     { id: 'server-management', category: 'technical', group: 'infrastructure', copy: { en: { label: 'Server management' }, ja: { label: 'サーバー管理' }, zh: { label: '服务器管理' } } },
     { id: 'system-administration', category: 'technical', group: 'infrastructure', copy: { en: { label: 'System administration' }, ja: { label: 'システム管理' }, zh: { label: '系统管理' } } },
     { id: 'domain-management', category: 'technical', group: 'infrastructure', copy: { en: { label: 'Domain management' }, ja: { label: 'ドメイン管理' }, zh: { label: '域名管理' } } },
@@ -214,6 +226,11 @@ export const profile = {
     { id: 'japanese', category: 'language', level: 2, copy: { en: { label: 'Japanese', proficiency: 'Limited working' }, ja: { label: '日本語', proficiency: '限定的な業務使用' }, zh: { label: '日语', proficiency: '有限工作能力' } } },
   ] satisfies readonly Skill[],
   certifications: [
+    {
+      id: 'he-ipv6-sage',
+      issuer: 'Hurricane Electric',
+      copy: { en: { name: 'IPv6 Certification: Sage' }, ja: { name: 'IPv6 認定：Sage' }, zh: { name: 'IPv6 认证：Sage' } },
+    },
     {
       id: 'padi-open-water-diver',
       issuer: 'PADI',
