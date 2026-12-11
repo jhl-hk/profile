@@ -1,4 +1,6 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import type { ComponentProps } from 'astro/types';
 import CodeWindow from '../components/CodeWindow.astro';
 import PageIntro from '../components/PageIntro.astro';
@@ -31,6 +33,15 @@ const siteYaml: ComponentProps<typeof CodeWindow>['lines'] = siteFields.map(({ k
 	['comment', `  # ${label}`],
 ]);
 const [applyBefore, applyAfter = ''] = copy.links.applyIntroduction.split('{email}');
+const applyMail = `mailto:${siteLinkCard.email}?subject=${encodeURIComponent(copy.links.emailSubject)}&body=${encodeURIComponent(copy.links.applyItems.map((item) => `${item}: `).join('\n'))}`;
+// Friend site icons, fetched once from each site and committed; a site without one gets its initial.
+const icons = Object.fromEntries(
+	Object.entries(import.meta.glob<ImageMetadata>('../assets/links/*.{png,jpg,webp,svg}', { eager: true, import: 'default' })).map(
+		([path, image]) => [path.split('/').pop()!.replace(/\.\w+$/, ''), image],
+	),
+);
+// Black-only icons, inverted on the dark theme.
+const monoIcons = new Set(['ian-lau']);
 ---
 
 <SiteLayout
@@ -59,7 +70,10 @@ const [applyBefore, applyAfter = ''] = copy.links.applyIntroduction.split('{emai
 									rel="noopener noreferrer"
 								>
 									<span class="link-name">
-										{link.name}
+										{icons[link.id]
+											? <Image class:list={['link-icon', { 'link-icon--mono': monoIcons.has(link.id) }]} src={icons[link.id]} width={64} height={64} alt="" />
+											: <span class="link-icon link-initial" aria-hidden="true">{[...link.name][0]}</span>}
+										<span class="link-title">{link.name}</span>
 										<span class="link-arrow" aria-hidden="true">↗</span>
 										<span class="sr-only">({copy.links.visit})</span>
 									</span>
@@ -81,7 +95,19 @@ const [applyBefore, applyAfter = ''] = copy.links.applyIntroduction.split('{emai
 				<img class="site-avatar" src="/apple-touch-icon.png" width="72" height="72" alt="" loading="lazy" data-reveal />
 				<div>
 					<p class="site-intro meta" data-reveal>{copy.links.thisSiteIntroduction}</p>
-					<CodeWindow filename="link.yml" label={copy.links.thisSite} lines={siteYaml} copyable />
+					<dl class="site-fields" data-site-fields>
+						{siteFields.map(({ value, label }) => (
+							<div data-reveal>
+								<dt>{label}</dt>
+								<dd>{value}</dd>
+								<button type="button" class="field-copy" data-copy-value={value} hidden />
+							</div>
+						))}
+					</dl>
+					<details class="site-yaml">
+						<summary>{copy.links.showYaml}</summary>
+						<CodeWindow filename="link.yml" label={copy.links.thisSite} lines={siteYaml} copyable />
+					</details>
 				</div>
 			</div>
 		</section>
@@ -102,6 +128,9 @@ const [applyBefore, applyAfter = ''] = copy.links.applyIntroduction.split('{emai
 				<p data-reveal>
 					{applyBefore}<a href={`mailto:${siteLinkCard.email}`}>{siteLinkCard.email}</a>{applyAfter}
 				</p>
+				<p class="apply-action" data-reveal>
+					<a class="action-link" href={applyMail}>{copy.links.emailMe} <span aria-hidden="true">→</span></a>
+				</p>
 				<ol class="checklist">
 					{copy.links.applyItems.map((item) => <li data-reveal>{item}</li>)}
 				</ol>
@@ -109,6 +138,13 @@ const [applyBefore, applyAfter = ''] = copy.links.applyIntroduction.split('{emai
 		</div>
 	</div>
 </SiteLayout>
+
+<script>
+	import { initValueCopy } from '../lib/code-copy';
+
+	const fields = document.querySelector<HTMLElement>('[data-site-fields]');
+	if (fields) initValueCopy(fields);
+</script>
 
 <style>
 	.link-group,
@@ -135,15 +171,42 @@ const [applyBefore, applyAfter = ''] = copy.links.applyIntroduction.split('{emai
 
 	.link-name {
 		display: flex;
-		justify-content: space-between;
-		gap: 0.75rem;
+		align-items: center;
+		gap: 0.65rem;
 		/* Item title: same serif as post and project titles. */
 		font-family: var(--font-reading);
 		font-size: 1.25rem;
 		font-weight: 500;
 	}
 
+	.link-icon {
+		flex: none;
+		width: 2rem;
+		height: 2rem;
+		border-radius: var(--radius-small);
+		object-fit: cover;
+	}
+
+	:global(:root[data-theme='dark']) .link-icon--mono {
+		filter: invert(1);
+	}
+
+	.link-initial {
+		display: inline-grid;
+		place-items: center;
+		border: 1px solid var(--border);
+		border-radius: 50%;
+		background: var(--surface-muted);
+		color: var(--text-muted);
+		font-size: 0.95rem;
+	}
+
+	.link-title {
+		min-width: 0;
+	}
+
 	.link-arrow {
+		margin-left: auto;
 		color: var(--text-muted);
 		transition:
 			color var(--dur-hover) var(--ease-out),
@@ -188,6 +251,73 @@ const [applyBefore, applyAfter = ''] = copy.links.applyIntroduction.split('{emai
 
 	.site-intro {
 		margin: 0 0 1rem;
+	}
+
+	.site-fields {
+		margin: 0 0 1rem;
+	}
+
+	.site-fields > div {
+		display: grid;
+		grid-template-columns: 7rem minmax(0, 1fr) auto;
+		gap: 0.25rem 1rem;
+		align-items: baseline;
+		padding-block: 0.6rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.site-fields dt {
+		color: var(--text-muted);
+		font-size: var(--text-label);
+		font-weight: 600;
+	}
+
+	.site-fields dd {
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.field-copy {
+		padding: 0.2rem 0.65rem;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-pill);
+		background: transparent;
+		color: var(--text-muted);
+		font-size: 0.78rem;
+		transition:
+			color var(--dur-hover) var(--ease-out),
+			border-color var(--dur-hover) var(--ease-out),
+			transform var(--dur-hover) var(--ease-out);
+	}
+
+	.field-copy:active {
+		transform: scale(0.96);
+	}
+
+	.field-copy[data-copied] {
+		border-color: var(--accent);
+		color: var(--accent-strong);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.field-copy:hover {
+			color: var(--text);
+		}
+	}
+
+	.site-yaml summary {
+		color: var(--accent-strong);
+		font-size: 0.9rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.site-yaml[open] summary {
+		margin-bottom: 0.75rem;
+	}
+
+	.apply-action {
+		margin-top: 1.25rem;
 	}
 
 	.link-notes {

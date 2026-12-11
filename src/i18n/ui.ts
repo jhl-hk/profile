@@ -81,6 +81,9 @@ export interface UiCopy {
     apply: string;
     applyIntroduction: string;
     applyItems: readonly string[];
+    showYaml: string;
+    emailMe: string;
+    emailSubject: string;
   };
   about: {
     title: string;
@@ -206,6 +209,9 @@ const uiCopy: Record<Locale, UiCopy> = {
         'Site title and description',
         'Your contact information',
       ],
+      showYaml: 'Show YAML',
+      emailMe: 'Email me',
+      emailSubject: 'Link exchange',
     },
     about: {
       title: 'Founder, developer, and student in Tokyo.',
@@ -329,6 +335,9 @@ const uiCopy: Record<Locale, UiCopy> = {
         'サイト名と説明',
         '連絡先',
       ],
+      showYaml: 'YAML を表示',
+      emailMe: 'メールを送る',
+      emailSubject: '相互リンクの申請',
     },
     about: {
       title: '東京で学び、つくり、事業を育てています。',
@@ -452,6 +461,9 @@ const uiCopy: Record<Locale, UiCopy> = {
         '网站名称和简介',
         '联系方式',
       ],
+      showYaml: '显示 YAML',
+      emailMe: '发送邮件',
+      emailSubject: '友链申请',
     },
     about: {
       title: '在东京学习、创造并经营事业。',

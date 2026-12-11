@@ -37,3 +37,31 @@ export function initCodeCopy(root: HTMLElement): void {
 		});
 	}
 }
+
+/** Copies `data-copy-value` for every `[data-copy-value]` button in `root`, with the same labels as code copy. */
+export function initValueCopy(root: HTMLElement): void {
+	if (!navigator.clipboard) return;
+	const copyLabel = document.body.dataset.copyLabel ?? 'Copy';
+	const copiedLabel = document.body.dataset.copiedLabel ?? 'Copied';
+
+	for (const button of root.querySelectorAll<HTMLButtonElement>('[data-copy-value]')) {
+		let reset: number | undefined;
+		button.textContent = copyLabel;
+		button.setAttribute('aria-live', 'polite');
+		button.hidden = false;
+		button.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(button.dataset.copyValue ?? '');
+			} catch {
+				return;
+			}
+			button.textContent = copiedLabel;
+			button.dataset.copied = '';
+			clearTimeout(reset);
+			reset = window.setTimeout(() => {
+				button.textContent = copyLabel;
+				delete button.dataset.copied;
+			}, 1600);
+		});
+	}
+}
