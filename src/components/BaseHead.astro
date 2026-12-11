@@ -60,7 +60,6 @@ const openGraphLocales: Record<Locale, string> = {
 			if (saved === 'light' || saved === 'dark') theme = saved;
 		} catch {}
 		document.documentElement.dataset.theme = theme;
-		if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.dataset.motion = 'pending';
 	})();
 </script>
 <script is:inline defer src="https://analyze.jianyuelab.co/script.js" data-website-id="8aee3837-e528-48f7-8d8b-d3a1b6f89437"></script>

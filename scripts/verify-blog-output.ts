@@ -1,7 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { readBlogManifest, type BlogManifestEntry } from './blog-manifest';
-import { normalizeFilterValue } from '../src/lib/blog-filter';
+import { BLOG_FILTER_MIN_POSTS, normalizeFilterValue } from '../src/lib/blog-filter';
 import { defaultLocale, locales, localizedPath, type Locale } from '../src/lib/i18n';
 
 export type BlogOutput = Record<string, string>;
@@ -185,17 +185,26 @@ export function assertBlogOutput(
 	output: BlogOutput,
 	declared: DeclaredArticle[],
 	targetLocales: readonly Locale[] = locales,
+	filterMinPosts: number = BLOG_FILTER_MIN_POSTS,
 ): void {
 	validateDeclarations(declared);
 	for (const locale of targetLocales) requireOutput(output, outputPath(localizedPath(locale, '/blog/')));
 	requireRedirect(output, `${defaultLocale}/blog/index.html`, localizedPath(defaultLocale, '/blog/'));
 
 	for (const locale of targetLocales) {
-		if (!declared.some((article) => article.lang === locale)) continue;
+		const count = declared.filter((article) => article.lang === locale).length;
+		if (count === 0) continue;
 		const index = requireOutput(output, outputPath(localizedPath(locale, '/blog/')));
-		for (const marker of ['data-post-row', 'data-title=', 'data-description=', 'data-topics=', 'aria-live="polite"']) {
+		for (const marker of ['data-post-row', 'data-title=', 'data-description=', 'data-topics=']) {
 			requireText(index, marker, `${locale} Blog index`);
 		}
+		if (count < filterMinPosts) {
+			if (index.includes('data-post-search') || index.includes('data-topic-filter')) {
+				throw new Error(`${locale} Blog index shows filters with fewer than ${filterMinPosts} posts`);
+			}
+			continue;
+		}
+		requireText(index, 'aria-live="polite"', `${locale} Blog index`);
 		validateTopicButtons(index, locale, declared);
 	}
 

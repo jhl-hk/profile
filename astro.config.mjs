@@ -62,13 +62,13 @@ export default defineConfig({
 			options: {
 				variants: [
 					{
-						src: ['./src/assets/fonts/source-serif-4-latin-opsz-normal.woff2'],
+						src: ['./src/assets/fonts/source-serif-4-latin-wght-normal.woff2'],
 						weight: '200 900',
 						style: 'normal',
 						display: 'swap',
 					},
 					{
-						src: ['./src/assets/fonts/source-serif-4-latin-opsz-italic.woff2'],
+						src: ['./src/assets/fonts/source-serif-4-latin-wght-italic.woff2'],
 						weight: '200 900',
 						style: 'italic',
 						display: 'swap',

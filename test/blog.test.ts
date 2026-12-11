@@ -147,16 +147,16 @@ describe('generated blog output verification', () => {
 	};
 
 	test('accepts declared locale routes, translations, fallbacks, and structural TOCs', () => {
-		expect(() => assertBlogOutput(validOutput, declared, allLocales)).not.toThrow();
+		expect(() => assertBlogOutput(validOutput, declared, allLocales, 1)).not.toThrow();
 	});
 
 	test('rejects a missing or mistargeted legacy default-locale redirect', () => {
 		const { 'en/blog/shared/index.html': _legacy, ...withoutLegacy } = validOutput;
-		expect(() => assertBlogOutput(withoutLegacy, declared, allLocales)).toThrow(/en\/blog\/shared/);
+		expect(() => assertBlogOutput(withoutLegacy, declared, allLocales, 1)).toThrow(/en\/blog\/shared/);
 		expect(() => assertBlogOutput({
 			...validOutput,
 			'en/blog/index.html': redirect('/en/blog/'),
-		}, declared, allLocales)).toThrow(/legacy redirect/i);
+		}, declared, allLocales, 1)).toThrow(/legacy redirect/i);
 	});
 
 	test('rejects unexpected cross-locale output and route metadata disagreement', () => {
@@ -168,36 +168,36 @@ describe('generated blog output verification', () => {
 				switcher: '',
 				translations: '',
 			}),
-		}, declared, allLocales)).toThrow(/unexpected|cross-locale/i);
+		}, declared, allLocales, 1)).toThrow(/unexpected|cross-locale/i);
 
 		expect(() => assertBlogOutput({
 			...validOutput,
 			'ja/blog/shared-ja/index.html': validOutput['ja/blog/shared-ja/index.html'].replace('lang="ja"', 'lang="en"'),
-		}, declared, allLocales)).toThrow(/language/i);
+		}, declared, allLocales, 1)).toThrow(/language/i);
 	});
 
 	test('rejects incorrect translation fallback and malformed TOC semantics', () => {
 		expect(() => assertBlogOutput({
 			...validOutput,
 			'blog/shared/index.html': validOutput['blog/shared/index.html'].replace('/ja/blog/shared-ja/', '/ja/blog/').replace('hreflang="ja"', 'hreflang="ja" data-fallback'),
-		}, declared, allLocales)).toThrow(/translation/i);
+		}, declared, allLocales, 1)).toThrow(/translation/i);
 
 		expect(() => assertBlogOutput({
 			...validOutput,
 			'blog/shared/index.html': validOutput['blog/shared/index.html'].replace('href="#finish"', 'href="#missing"'),
-		}, declared, allLocales)).toThrow(/table of contents/i);
+		}, declared, allLocales, 1)).toThrow(/table of contents/i);
 	});
 
 	test('rejects missing or invalid topic-button pressed state', () => {
 		expect(() => assertBlogOutput({
 			...validOutput,
 			'blog/index.html': validOutput['blog/index.html'].replace(' aria-pressed="true"', ''),
-		}, declared, allLocales)).toThrow(/aria-pressed/i);
+		}, declared, allLocales, 1)).toThrow(/aria-pressed/i);
 
 		expect(() => assertBlogOutput({
 			...validOutput,
 			'blog/index.html': validOutput['blog/index.html'].replace('aria-pressed="false"', 'aria-pressed="mixed"'),
-		}, declared, allLocales)).toThrow(/aria-pressed/i);
+		}, declared, allLocales, 1)).toThrow(/aria-pressed/i);
 	});
 
 	test('accepts HTML-escaped ampersands and quotes in topic filter attributes', () => {
@@ -226,6 +226,17 @@ describe('generated blog output verification', () => {
 			}),
 		};
 
-		expect(() => assertBlogOutput(escapedOutput, escapedDeclared, allLocales)).not.toThrow();
+		expect(() => assertBlogOutput(escapedOutput, escapedDeclared, allLocales, 1)).not.toThrow();
+	});
+
+	test('requires filters to be absent below the post threshold', () => {
+		const withoutFilters = (topic: string) => `<article data-post-row data-title="post" data-description="notes" data-topics="${topic}"></article>`;
+		expect(() => assertBlogOutput({
+			...validOutput,
+			'blog/index.html': withoutFilters('astro'),
+			'ja/blog/index.html': withoutFilters('astro'),
+			'zh/blog/index.html': withoutFilters('设计'),
+		}, declared, allLocales, 2)).not.toThrow();
+		expect(() => assertBlogOutput(validOutput, declared, allLocales, 2)).toThrow(/fewer than 2 posts/);
 	});
 });

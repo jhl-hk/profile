@@ -7,13 +7,11 @@ const easeReveal = cubicBezier(0.22, 1, 0.36, 1);
 export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const blockDistance = 8;
-const blockDuration = 700;
-const lineDuration = 900;
-const lineStagger = 80;
-const revealStagger = 70;
-const revealStaggerTotal = 420;
-// global.css reveals [data-reveal] on its own at 2000ms; past this point JS leaves the page alone.
-const fallbackDeadline = 1800;
+const blockDuration = 500;
+const lineDuration = 500;
+const lineStagger = 60;
+const revealStagger = 60;
+const revealStaggerTotal = 360;
 
 const pendingReveals = new Set<HTMLElement>();
 // Headings split into clipped lines; reverted to plain text once revealed.
@@ -57,6 +55,7 @@ function playReveal(batch: HTMLElement[]): void {
 			timeline.add(split.lines, { translateY: '0%', duration: lineDuration, delay: stagger(lineStagger) }, at);
 			return;
 		}
+		// A heading reached before its font loaded has no split yet; it fades like a block.
 		timeline.add(element, { opacity: 1, translateY: 0, duration: blockDuration }, at);
 		if (element.dataset.reveal === 'flaps') {
 			timeline.add(element.querySelectorAll('.flap:not([data-blank])'), flipParams(), at);
@@ -65,44 +64,43 @@ function playReveal(batch: HTMLElement[]): void {
 	timeline.then(() => batch.forEach(settle));
 }
 
-function prepare(element: HTMLElement, reduce: boolean): void {
-	pendingReveals.add(element);
-	if (reduce) {
-		utils.set(element, { opacity: 0 });
-		return;
-	}
-	if (element.dataset.reveal !== 'heading') {
-		utils.set(element, { opacity: 0, translateY: blockDistance });
-		return;
-	}
+/** Heading lines need final font metrics; until then the heading waits as a hidden block. */
+async function splitHeading(element: HTMLElement): Promise<void> {
+	await document.fonts.ready;
+	if (!pendingReveals.has(element)) return;
 	const split = splitText(element, { lines: { wrap: 'clip' } });
 	// Runs after every re-split (resize), so lines stay hidden until the reveal plays.
 	split.addEffect(({ lines }) => {
 		if (pendingReveals.has(element)) utils.set(lines, { translateY: '120%' });
 	});
 	headingSplits.set(element, split);
+	utils.set(element, { opacity: 1, translateY: 0 });
+}
+
+function prepare(element: HTMLElement, reduce: boolean): void {
+	pendingReveals.add(element);
+	if (reduce) {
+		utils.set(element, { opacity: 0 });
+		return;
+	}
+	utils.set(element, { opacity: 0, translateY: blockDistance });
+	if (element.dataset.reveal === 'heading') void splitHeading(element);
 }
 
 /**
- * Reveals every `[data-reveal]` element once as it scrolls into view.
+ * Reveals `[data-reveal]` elements below the first screen once as they scroll
+ * into view; content already on screen when the script runs stays visible.
  * `data-reveal="heading"` slides each line up from behind a clip edge; other
  * values fade in and rise; `"flaps"` also flips its `.flap` tiles.
- * Reduced motion: a plain fade.
+ * Reduced motion: a plain fade. Without the script nothing is hidden.
  */
-export async function initReveals(): Promise<void> {
-	const root = document.documentElement;
-	if (root.dataset.motion !== 'pending') return;
-	// Line splitting needs final font metrics.
-	await document.fonts.ready;
-	if (performance.now() > fallbackDeadline || !('IntersectionObserver' in window)) {
-		delete root.dataset.motion;
-		return;
-	}
-
+export function initReveals(): void {
+	if (!('IntersectionObserver' in window)) return;
 	const reduce = reducedMotion.matches;
-	const targets = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+	const targets = [...document.querySelectorAll<HTMLElement>('[data-reveal]')].filter(
+		(element) => element.getBoundingClientRect().top >= innerHeight,
+	);
 	for (const element of targets) prepare(element, reduce);
-	root.dataset.motion = 'ready';
 
 	revealObserver = new IntersectionObserver(
 		(entries) => {

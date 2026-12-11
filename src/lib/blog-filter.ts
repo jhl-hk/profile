@@ -1,3 +1,6 @@
+/** A Blog index shows search and topic filters from this many published posts in its locale. */
+export const BLOG_FILTER_MIN_POSTS = 5;
+
 export interface FilterablePost {
 	title: string;
 	description: string;

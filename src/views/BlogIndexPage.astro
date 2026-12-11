@@ -7,6 +7,7 @@ import TopicList from '../components/TopicList.astro';
 import PageIntro from '../components/PageIntro.astro';
 import { getUiCopy } from '../i18n/ui';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { BLOG_FILTER_MIN_POSTS } from '../lib/blog-filter';
 import { estimateReadingMinutes, publishedPosts } from '../lib/content';
 import { localizedPath, type Locale } from '../lib/i18n';
 import { staticLanguageTargets } from '../lib/seo';
@@ -20,6 +21,9 @@ const copy = getUiCopy(locale);
 const posts = publishedPosts(await getCollection('blog'), locale);
 const featured = posts.find((post) => post.data.featured);
 const remaining = featured ? posts.filter((post) => post.id !== featured.id) : posts;
+const showFilters = posts.length >= BLOG_FILTER_MIN_POSTS;
+// Newest first; posts already arrive sorted by date.
+const years = Map.groupBy(remaining, (post) => String(post.data.pubDate.getFullYear()));
 const topics = [...new Set(posts.flatMap((post) => post.data.topics))].sort((a, b) => a.localeCompare(b, locale));
 const pathname = localizedPath(locale, '/blog/');
 ---
@@ -42,14 +46,21 @@ const pathname = localizedPath(locale, '/blog/');
 							<FeaturedPost post={featured} locale={locale} readingMinutes={estimateReadingMinutes(featured.body)} />
 						</div>
 					)}
-					<div class="blog-content">
-						<aside class="blog-rail" aria-label={copy.blog.filters} data-reveal>
-							<PostSearch locale={locale} count={posts.length} />
-							{topics.length > 0 && <TopicList topics={topics} locale={locale} />}
-						</aside>
+					<div class:list={['blog-content', { 'blog-content--full': !showFilters }]}>
+						{showFilters && (
+							<aside class="blog-rail" aria-label={copy.blog.filters} data-reveal>
+								<PostSearch locale={locale} count={posts.length} />
+								{topics.length > 0 && <TopicList topics={topics} locale={locale} />}
+							</aside>
+						)}
 						<section class="post-list" aria-label={copy.nav.blog} data-post-list>
-							{remaining.map((post) => (
-								<PostRow post={post} locale={locale} readingMinutes={estimateReadingMinutes(post.body)} />
+							{[...years].map(([year, yearPosts]) => (
+								<div class="year-group" data-year-group>
+									<h2 class="year label" data-reveal>{year}</h2>
+									{yearPosts.map((post) => (
+										<PostRow post={post} locale={locale} readingMinutes={estimateReadingMinutes(post.body)} />
+									))}
+								</div>
 							))}
 						</section>
 					</div>
@@ -80,7 +91,21 @@ const pathname = localizedPath(locale, '/blog/');
 		gap: 2rem;
 	}
 
-	.post-list :global(.post-row:last-child) {
+	.blog-content--full {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.year-group + .year-group {
+		margin-top: clamp(2.5rem, 6vw, 4rem);
+	}
+
+	.year {
+		margin: 0;
+		padding-bottom: 0.75rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.year-group :global(.post-row:last-child) {
 		border-bottom: 1px solid var(--border);
 	}
 

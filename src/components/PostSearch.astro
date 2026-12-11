@@ -63,6 +63,10 @@ const initialResult = copy.resultCount.replace('{count}', String(count));
 					setPostFilterVisibility(row, matchesPost);
 					if (!row.hidden) matches += 1;
 				});
+				// A year heading hides when none of its posts match.
+				root.querySelectorAll<HTMLElement>('[data-year-group]').forEach((group) => {
+					group.hidden = !group.querySelector('[data-post-row]:not([hidden])');
+				});
 			};
 
 			if (!updateList) {
