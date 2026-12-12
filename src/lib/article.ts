@@ -2,12 +2,12 @@
  * Marks the table of contents as a flight plan: the section being read gets
  * `aria-current="location"`, and the waypoints before it get `data-passed`.
  */
-export function trackFlightPlan(toc: HTMLElement): void {
+export function trackFlightPlan(toc: HTMLElement): () => void {
 	const waypoints = [...toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].flatMap((link) => {
 		const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
 		return heading ? [{ link, heading }] : [];
 	});
-	if (waypoints.length === 0) return;
+	if (waypoints.length === 0) return () => {};
 
 	let frame = 0;
 	const update = () => {
@@ -32,4 +32,10 @@ export function trackFlightPlan(toc: HTMLElement): void {
 	addEventListener('scroll', schedule, { passive: true });
 	addEventListener('resize', schedule);
 	update();
+
+	return () => {
+		if (frame) cancelAnimationFrame(frame);
+		removeEventListener('scroll', schedule);
+		removeEventListener('resize', schedule);
+	};
 }

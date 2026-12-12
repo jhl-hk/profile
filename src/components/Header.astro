@@ -21,7 +21,7 @@ const route = (segment = '') => localizedPath(locale, `/${segment}`);
 const fallbackPath = '/blog/';
 ---
 
-<header class="site-header">
+<header class="site-header" transition:name="site-header">
 	<div class="header-inner page-shell">
 		<a class="site-name" href={route()}>{SITE_NAME}</a>
 
@@ -42,6 +42,8 @@ const fallbackPath = '/blog/';
 
 <style>
 	.site-header {
+		position: relative;
+		z-index: 20;
 		padding-block: 1.25rem;
 	}
 
@@ -114,8 +116,8 @@ const fallbackPath = '/blog/';
 		}
 
 		.primary-nav :global(a) {
-			min-width: 2.5rem;
-			padding-inline: 0.5rem;
+			min-width: 2.75rem;
+			padding-inline: 0.45rem;
 			font-size: 0.76rem;
 		}
 	}

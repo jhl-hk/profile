@@ -124,9 +124,9 @@ export const profile = {
       start: '2023-09',
       end: null,
       copy: {
-        en: { title: 'Founder', location: 'Tokyo, Japan', description: 'Founded and run a wiki project focused on postal systems and postcards.' },
+        en: { title: 'Founder & Site Administrator', location: 'Tokyo, Japan', description: 'Founded and run a wiki project focused on postal systems and postcards.' },
         ja: { title: 'Founder', location: '東京', description: '郵便システムやポストカードに特化した Wiki プロジェクトを立ち上げ、運営。' },
-        zh: { title: '创始人', location: '日本东京', description: '创办并运营专注于邮政系统和明信片的 Wiki 项目。' },
+        zh: { title: '创始人兼站长', location: '日本东京', description: '创办并运营专注于邮政系统和明信片的 Wiki 项目。' },
       },
     },
     {

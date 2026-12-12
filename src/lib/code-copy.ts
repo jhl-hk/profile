@@ -15,8 +15,10 @@ export function initCodeCopy(root: HTMLElement): void {
 	const copiedLabel = root.dataset.copiedLabel ?? 'Copied';
 
 	for (const button of root.querySelectorAll<HTMLButtonElement>('[data-code-copy]')) {
+		if (button.dataset.bound === 'true') continue;
 		const pre = button.closest('.code-window')?.querySelector('pre');
 		if (!pre) continue;
+		button.dataset.bound = 'true';
 		let reset: number | undefined;
 		button.textContent = copyLabel;
 		button.setAttribute('aria-live', 'polite');
@@ -45,6 +47,8 @@ export function initValueCopy(root: HTMLElement): void {
 	const copiedLabel = document.body.dataset.copiedLabel ?? 'Copied';
 
 	for (const button of root.querySelectorAll<HTMLButtonElement>('[data-copy-value]')) {
+		if (button.dataset.bound === 'true') continue;
+		button.dataset.bound = 'true';
 		let reset: number | undefined;
 		button.textContent = copyLabel;
 		button.setAttribute('aria-live', 'polite');

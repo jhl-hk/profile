@@ -9,7 +9,7 @@ import { projects } from '../data/projects';
 import { getUiCopy } from '../i18n/ui';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { estimateReadingMinutes, publishedPosts } from '../lib/content';
-import { localizedPath, type Locale } from '../lib/i18n';
+import { defaultLocale, localizedPath, type Locale } from '../lib/i18n';
 import { staticLanguageTargets } from '../lib/seo';
 
 interface Props {
@@ -37,12 +37,11 @@ const now = highlights.slice(0, 2).join(' · ');
 		<section class="home-hero" aria-labelledby="home-title">
 			<HeroRoute />
 			<div class="hero-copy">
-				<p class="eyebrow" data-reveal>{copy.home.eyebrow}</p>
 				<h1 id="home-title" data-reveal="heading">{profile.name}</h1>
 				<p class="home-tagline" data-reveal>{tagline}</p>
 				<p class="home-now" data-reveal><span class="home-now-label">{copy.home.now}</span>{now}</p>
 				<p class="home-actions" data-reveal>
-					<a class="action-link" href={localizedPath(locale, '/about/')}>{copy.nav.about} <span aria-hidden="true">→</span></a>
+					<a class="action-link action-primary" href={localizedPath(locale, '/about/')}>{copy.nav.about} <span aria-hidden="true">→</span></a>
 					<a class="action-link" href={localizedPath(locale, '/blog/')}>{copy.nav.blog} <span aria-hidden="true">→</span></a>
 				</p>
 			</div>
@@ -70,13 +69,21 @@ const now = highlights.slice(0, 2).join(' · ');
 							))}
 						</div>
 					)
-					: <p class="empty-state" data-reveal>{copy.blog.empty}</p>
+					: (
+						<div class="empty-state" data-reveal>
+							<p>{copy.blog.empty}</p>
+							{locale !== defaultLocale && (
+								<a class="action-link" href={localizedPath(defaultLocale, '/blog/')} hreflang={defaultLocale}>
+									{copy.blog.browseEnglish} <span aria-hidden="true">→</span>
+								</a>
+							)}
+						</div>
+					)
 			}
 		</section>
 
 		<section class="home-contact surface" aria-labelledby="contact-title">
 			<div>
-				<p class="eyebrow" data-reveal>{copy.actions.getInTouch}</p>
 				<h2 id="contact-title" data-reveal="heading">{profile.copy[locale].contact}</h2>
 			</div>
 			<div data-reveal>
@@ -127,12 +134,50 @@ const now = highlights.slice(0, 2).join(' · ');
 	.home-actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.75rem 1.75rem;
+		align-items: center;
+		gap: 0.5rem 1.25rem;
 		margin: 1.5rem 0 0;
+	}
+
+	.action-primary {
+		padding-inline: 1.15rem;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-pill);
+		background: var(--surface-raised);
+		color: var(--text);
+		transition:
+			border-color var(--dur-hover) var(--ease-out),
+			color var(--dur-hover) var(--ease-out),
+			transform var(--dur-hover) var(--ease-out);
+	}
+
+	.action-primary:active {
+		transform: scale(0.97);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.action-primary:hover {
+			border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+			color: var(--accent-strong);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.action-primary {
+			transition: none;
+		}
+
+		.action-primary:active {
+			transform: none;
+		}
 	}
 
 	.home-hero h1 {
 		margin-bottom: 0.2em;
+		font-size: clamp(2.4rem, 6.5vw, 4.75rem);
+		font-weight: 500;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
 	}
 
 	.home-tagline {
@@ -153,9 +198,18 @@ const now = highlights.slice(0, 2).join(' · ');
 	}
 
 	.empty-state {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
 		padding-block: 1.75rem;
 		border-top: 1px solid var(--border);
 		color: var(--text-muted);
+	}
+
+	.empty-state p {
+		margin: 0;
 	}
 
 	.home-contact {

@@ -4,7 +4,7 @@
 	--surface-muted: rgba(57, 48, 41, 0.05);
 	--text: #292724;
 	--text-muted: #655f58;
-	--text-faint: #736c64;
+	--text-faint: #6b645c;
 	--border: rgba(48, 43, 38, 0.12);
 	--accent: #b0700f;
 	--accent-strong: #8a5300;
@@ -40,7 +40,7 @@
 	--surface-muted: rgba(255, 255, 255, 0.035);
 	--text: #eeeae4;
 	--text-muted: #aaa49c;
-	--text-faint: #8f8981;
+	--text-faint: #979189;
 	--border: rgba(255, 255, 255, 0.1);
 	--accent: #e0a449;
 	--accent-strong: #f4c16f;
@@ -63,8 +63,10 @@
 
 html {
 	min-width: 20rem;
+	overflow-x: clip;
 	background: var(--surface);
 	scroll-behavior: smooth;
+	scrollbar-color: var(--border) transparent;
 }
 
 body {
@@ -133,8 +135,15 @@ h6 {
 
 :lang(zh) :is(h1, h2, h3, h4, h5, h6),
 :lang(ja) :is(h1, h2, h3, h4, h5, h6) {
+	font-weight: 600;
+	line-height: 1.3;
 	letter-spacing: 0;
 	text-wrap: pretty;
+}
+
+:lang(zh) h1,
+:lang(ja) h1 {
+	font-size: clamp(2rem, 4.6vw, 3.45rem);
 }
 
 h1 {
@@ -239,15 +248,21 @@ pre > code {
 
 .code-copy {
 	min-width: 2.75rem;
-	min-height: 1.85rem;
-	padding: 0 0.65rem;
+	min-height: 2.25rem;
+	padding: 0 0.7rem;
 	border: 1px solid var(--border);
 	border-radius: var(--radius-small);
 	background: transparent;
 	color: var(--text-muted);
 	font-family: var(--font-mono);
-	font-size: 0.72rem;
+	font-size: 0.74rem;
 	transition: color 160ms ease, border-color 160ms ease, transform 120ms var(--ease-out);
+}
+
+@media (max-width: 720px), (pointer: coarse) {
+	.code-copy {
+		min-height: 2.75rem;
+	}
 }
 
 .code-copy:active {
@@ -294,7 +309,7 @@ pre > code {
 	--tile: 1.32em;
 	--board-text: #f3eee5;
 	--board-amber: #f2b33d;
-	--board-muted: #a39d93;
+	--board-muted: #aba59b;
 	border-radius: var(--radius-medium);
 	background: #1c1b19;
 	box-shadow: var(--shadow-whisper), inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -314,6 +329,11 @@ pre > code {
 	background: linear-gradient(#2c2a27 50%, #23211f 50%);
 	line-height: 1.75;
 	text-align: center;
+}
+
+.flap[data-wide] {
+	min-width: 1.55em;
+	padding-inline: 0.2em;
 }
 
 .flap::after {
@@ -542,6 +562,7 @@ textarea {
 	border-radius: var(--radius-small);
 	background: var(--surface-raised);
 	color: var(--text);
+	caret-color: var(--accent);
 }
 
 textarea {
@@ -628,7 +649,8 @@ main .page-shell > :last-child {
 /* Action link: accent, no underline, trailing arrow in markup ("View all →", "← Back home"). */
 .action-link {
 	display: inline-flex;
-	align-items: baseline;
+	min-height: 2.75rem;
+	align-items: center;
 	gap: 0.3em;
 	color: var(--accent-strong);
 	font-family: var(--font-ui);
@@ -639,9 +661,22 @@ main .page-shell > :last-child {
 	transition: color var(--dur-hover) var(--ease-out);
 }
 
+.action-link > span[aria-hidden='true'] {
+	display: inline-block;
+	transition: transform var(--dur-hover) var(--ease-out);
+}
+
 @media (hover: hover) and (pointer: fine) {
 	.action-link:hover {
 		color: var(--text);
+	}
+
+	.action-link:hover > span[aria-hidden='true']:last-child {
+		transform: translateX(2px);
+	}
+
+	.action-link:hover > span[aria-hidden='true']:first-child {
+		transform: translateX(-2px);
 	}
 }
 
@@ -754,17 +789,89 @@ main .page-shell > :last-child {
 	}
 }
 
+/* Page transitions (Astro ClientRouter / View Transitions API). */
+@keyframes page-leave {
+	from {
+		opacity: 1;
+		transform: translateY(0);
+	}
+	to {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+}
+
+@keyframes page-enter {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes page-fade-out {
+	from { opacity: 1; }
+	to { opacity: 0; }
+}
+
+@keyframes page-fade-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 180ms;
+	animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(site-main) {
+	animation: page-leave 180ms var(--ease-out) both;
+}
+
+::view-transition-new(site-main) {
+	animation: page-enter 260ms var(--ease-out) 40ms both;
+}
+
+::view-transition-old(site-header),
+::view-transition-new(site-header),
+::view-transition-old(site-footer),
+::view-transition-new(site-footer) {
+	animation-duration: 180ms;
+	animation-timing-function: var(--ease-out);
+}
+
+::view-transition-group(site-header) {
+	z-index: 10;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
 	}
 
-	*,
-	*::before,
-	*::after {
-		scroll-behavior: auto !important;
-		transition-duration: 0.01ms !important;
-		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
+	::view-transition-old(site-main) {
+		animation: page-fade-out 120ms ease both;
+	}
+
+	::view-transition-new(site-main) {
+		animation: page-fade-in 120ms ease both;
+	}
+
+	.skip-link,
+	.card-link,
+	.code-copy,
+	.action-link,
+	.action-link > span[aria-hidden='true'] {
+		transition: none;
+	}
+
+	.card-link:active,
+	.code-copy:active,
+	.action-link:hover > span[aria-hidden='true'] {
+		transform: none;
 	}
 }

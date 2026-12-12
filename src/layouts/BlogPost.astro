@@ -24,6 +24,7 @@ interface Props {
 const { post, locale, headings, readingMinutes, languageTargets, previous, next } = Astro.props;
 const copy = getUiCopy(locale).blog;
 const pathname = postPath(post);
+const slug = postSlug(post);
 const translations = Object.entries(languageTargets) as [Locale, string][];
 const showTableOfContents = headings.length >= 2;
 ---
@@ -43,7 +44,7 @@ const showTableOfContents = headings.length >= 2;
 			<TraceBreadcrumb locale={locale} hops={[{ label: 'blog', href: localizedPath(locale, '/blog/') }, { label: postSlug(post) }]} />
 			<FlightStrip date={post.data.pubDate} readingMinutes={readingMinutes} locale={locale} />
 			{post.data.sample && <p class="sample-line" data-reveal><span class="sample-badge">{copy.sample}</span></p>}
-			<h1 data-reveal="heading">{post.data.title}</h1>
+			<h1 data-reveal="heading" transition:name={`post-title-${slug}`}>{post.data.title}</h1>
 			<p class="description" data-reveal>{post.data.description}</p>
 			{
 				post.data.updatedDate && (
@@ -63,7 +64,7 @@ const showTableOfContents = headings.length >= 2;
 
 		{
 			post.data.heroImage && (
-				<div class="hero-image surface" data-reveal>
+				<div class="hero-image surface" data-reveal transition:name={`post-hero-${slug}`}>
 					<Image src={post.data.heroImage} width={1080} alt="" loading="eager" />
 				</div>
 			)
@@ -130,8 +131,20 @@ const showTableOfContents = headings.length >= 2;
 <script>
 	import { trackFlightPlan } from '../lib/article';
 
-	const toc = document.querySelector<HTMLElement>('[data-toc]');
-	if (toc) trackFlightPlan(toc);
+	let stopFlightPlan: (() => void) | undefined;
+
+	const mountFlightPlan = () => {
+		stopFlightPlan?.();
+		stopFlightPlan = undefined;
+		const toc = document.querySelector<HTMLElement>('[data-toc]');
+		if (toc) stopFlightPlan = trackFlightPlan(toc);
+	};
+
+	document.addEventListener('astro:page-load', mountFlightPlan);
+	document.addEventListener('astro:before-swap', () => {
+		stopFlightPlan?.();
+		stopFlightPlan = undefined;
+	});
 </script>
 
 <style>
@@ -392,6 +405,29 @@ const showTableOfContents = headings.length >= 2;
 			padding: 1rem;
 			border: 1px solid var(--border);
 			border-radius: var(--radius-medium);
+		}
+
+		.table-of-contents li {
+			padding-block: 0;
+		}
+
+		.table-of-contents a {
+			display: flex;
+			min-height: 2.75rem;
+			align-items: center;
+			padding-block: 0.35rem;
+		}
+
+		.table-of-contents a::before {
+			top: calc(50% - 4px);
+		}
+
+		.table-of-contents li:first-child::before {
+			top: 50%;
+		}
+
+		.table-of-contents li:last-child::before {
+			bottom: 50%;
 		}
 	}
 

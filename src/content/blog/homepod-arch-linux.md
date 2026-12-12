@@ -9,9 +9,7 @@ featured: false
 draft: false
 ---
 
-As a deep Apple user, it feel so awkward to left the Apple Eco system. Since on the road persuing more efficiency and pure experienc with control of the device. I started switching to Arch Linux instead of using MacOS/Windows. I came up a question as the most community powered and open-sourced Arch Linux, is there an opportunity to use Apple accessaries on a non-Apple device? Seems like answer is yes.
-
-# Using a HomePod 2 as a Speaker on Arch Linux
+As a longtime Apple user, it feels awkward to leave the Apple ecosystem. While pursuing more efficiency, a cleaner experience, and fuller control over my machine, I started switching to Arch Linux instead of using macOS or Windows. That raised a question: on a community-powered, open-source system like Arch Linux, can you still use Apple accessories on a non-Apple device? It turns out the answer is yes.
 
 Apple's HomePod is designed mainly for Apple devices, but it can also play audio from Linux over **AirPlay 2**. I tested this with a **HomePod (2nd generation)** and an Arch Linux desktop running **Niri, DMS, PipeWire, and WirePlumber**.
 

@@ -1,8 +1,7 @@
 ---
 import PageIntro from '../components/PageIntro.astro';
 import ProjectRow from '../components/ProjectRow.astro';
-import { personalProjects, projects } from '../data/projects';
-import { linkHost } from '../data/links';
+import { projects } from '../data/projects';
 import { getUiCopy } from '../i18n/ui';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { localizedPath, type Locale } from '../lib/i18n';
@@ -25,69 +24,15 @@ const pathname = localizedPath(locale, '/projects/');
 	languageTargets={staticLanguageTargets('/projects/')}
 >
 	<div class="page-shell">
-		<PageIntro locale={locale} hop="projects" eyebrow={copy.nav.projects} title={copy.projects.title} description={copy.projects.introduction} />
+		<PageIntro locale={locale} hop="projects" title={copy.projects.title} description={copy.projects.introduction} />
 		<section class="projects-main" aria-label={copy.nav.projects}>
 			{projects.map((project) => <ProjectRow project={project} locale={locale} />)}
-		</section>
-
-		<section class="projects-personal" aria-labelledby="personal-title">
-			<div class="section-heading">
-				<h2 id="personal-title" data-reveal="heading">{copy.projects.personal}</h2>
-			</div>
-			<ul class="personal-list">
-				{personalProjects.map((project) => (
-					<li data-reveal>
-						<h3>{project.name}</h3>
-						<p>{project.copy[locale].description}</p>
-						<a class="action-link" href={project.repo} target="_blank" rel="noopener noreferrer">
-							{linkHost(project.repo)}{new URL(project.repo).pathname} <span aria-hidden="true">↗</span>
-						</a>
-					</li>
-				))}
-			</ul>
 		</section>
 	</div>
 </SiteLayout>
 
 <style>
 	.projects-main {
-		margin-bottom: var(--space-section);
 		border-bottom: 1px solid var(--border);
-	}
-
-	.personal-list {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.personal-list li {
-		display: grid;
-		grid-template-columns: minmax(10rem, 0.6fr) minmax(0, 1.4fr) auto;
-		gap: 0.5rem clamp(1.5rem, 4vw, 3rem);
-		align-items: baseline;
-		padding-block: calc(var(--space-row) * 0.66);
-		border-top: 1px solid var(--border);
-	}
-
-	.personal-list li:last-child {
-		border-bottom: 1px solid var(--border);
-	}
-
-	.personal-list h3 {
-		margin: 0;
-		font-size: 1.25rem;
-	}
-
-	.personal-list p {
-		margin: 0;
-		color: var(--text-muted);
-		font-family: var(--font-reading);
-	}
-
-	@media (max-width: 720px) {
-		.personal-list li {
-			grid-template-columns: 1fr;
-		}
 	}
 </style>

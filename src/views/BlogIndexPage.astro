@@ -9,7 +9,7 @@ import { getUiCopy } from '../i18n/ui';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { BLOG_FILTER_MIN_POSTS } from '../lib/blog-filter';
 import { estimateReadingMinutes, publishedPosts } from '../lib/content';
-import { localizedPath, type Locale } from '../lib/i18n';
+import { defaultLocale, localizedPath, type Locale } from '../lib/i18n';
 import { staticLanguageTargets } from '../lib/seo';
 
 interface Props {
@@ -36,7 +36,7 @@ const pathname = localizedPath(locale, '/blog/');
 	languageTargets={staticLanguageTargets('/blog/')}
 >
 	<div class="blog-index page-shell" data-blog-index>
-		<PageIntro locale={locale} hop="blog" eyebrow={copy.nav.blog} title={copy.blog.title} />
+		<PageIntro locale={locale} hop="blog" title={copy.blog.title} />
 
 		{
 			posts.length > 0 ? (
@@ -66,7 +66,14 @@ const pathname = localizedPath(locale, '/blog/');
 					</div>
 				</>
 			) : (
-				<p class="empty-state" data-reveal>{copy.blog.empty}</p>
+				<div class="empty-state" data-reveal>
+					<p>{copy.blog.empty}</p>
+					{locale !== defaultLocale && (
+						<a class="action-link" href={localizedPath(defaultLocale, '/blog/')} hreflang={defaultLocale}>
+							{copy.blog.browseEnglish} <span aria-hidden="true">→</span>
+						</a>
+					)}
+				</div>
 			)
 		}
 	</div>
@@ -110,9 +117,18 @@ const pathname = localizedPath(locale, '/blog/');
 	}
 
 	.empty-state {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
 		padding-block: 1.75rem;
 		border-top: 1px solid var(--border);
 		color: var(--text-muted);
+	}
+
+	.empty-state p {
+		margin: 0;
 	}
 
 	@media (max-width: 900px) {

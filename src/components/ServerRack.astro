@@ -42,7 +42,7 @@ const portLit = (device: number, port: number) => (device * 3 + port * 5) % 7 < 
 						</span>
 						<span class="device-id">
 							<span class="device-name">{project.name} <span class="device-arrow" aria-hidden="true">↗</span></span>
-							<span class="device-host">{linkHost(project.url)}<span class="device-tags"> · {project.tags.join(' · ')}</span></span>
+							<span class="device-host">{linkHost(project.url)}<span class="device-tags"> · {project.copy[locale].tags.join(' · ')}</span></span>
 						</span>
 						<span class="ports" aria-hidden="true">
 							{Array.from({ length: portsPerDevice }, (_, port) => (
@@ -61,14 +61,28 @@ const portLit = (device: number, port: number) => (device * 3 + port * 5) % 7 < 
 </div>
 
 <script>
-	// Each device's lamps run while it is revealed and on screen; the margin matches the reveals in src/lib/motion.ts.
-	const observer = new IntersectionObserver(
-		(entries) => {
-			for (const entry of entries) entry.target.toggleAttribute('data-live', entry.isIntersecting);
-		},
-		{ rootMargin: '0px 0px -8% 0px' },
-	);
-	for (const device of document.querySelectorAll('[data-rack] .devices li')) observer.observe(device);
+	let rackObserver: IntersectionObserver | undefined;
+
+	const mountServerRack = () => {
+		rackObserver?.disconnect();
+		rackObserver = undefined;
+		const devices = document.querySelectorAll('[data-rack] .devices li');
+		if (devices.length === 0) return;
+		// Each device's lamps run while it is revealed and on screen; the margin matches the reveals in src/lib/motion.ts.
+		rackObserver = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) entry.target.toggleAttribute('data-live', entry.isIntersecting);
+			},
+			{ rootMargin: '0px 0px -8% 0px' },
+		);
+		for (const device of devices) rackObserver.observe(device);
+	};
+
+	document.addEventListener('astro:page-load', mountServerRack);
+	document.addEventListener('astro:before-swap', () => {
+		rackObserver?.disconnect();
+		rackObserver = undefined;
+	});
 </script>
 
 <style>
@@ -89,7 +103,7 @@ const portLit = (device: number, port: number) => (device * 3 + port * 5) % 7 < 
 		color: var(--board-muted);
 		font-size: 0.58rem;
 		font-weight: 400;
-		opacity: 0.7;
+		opacity: 0.85;
 	}
 
 	.rail span {
@@ -262,7 +276,7 @@ const portLit = (device: number, port: number) => (device * 3 + port * 5) % 7 < 
 	}
 
 	.device-tags {
-		color: color-mix(in srgb, var(--board-muted) 70%, transparent);
+		color: var(--board-muted);
 	}
 
 	/* Switch block: two rows of four RJ45 jacks in a recessed module. */

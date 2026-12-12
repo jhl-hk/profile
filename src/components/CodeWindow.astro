@@ -50,6 +50,12 @@ const { filename, label, lines, copyable = false } = Astro.props;
 		}
 	}
 
+	@media (prefers-reduced-motion: reduce) {
+		.caret {
+			animation: none;
+		}
+	}
+
 	.tok-keyword {
 		color: var(--accent-strong);
 	}

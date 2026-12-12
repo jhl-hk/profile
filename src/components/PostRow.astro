@@ -3,7 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { getUiCopy } from '../i18n/ui';
 import { normalizeFilterValue } from '../lib/blog-filter';
 import { formatDate, formatReadingTime, type Locale } from '../lib/i18n';
-import { postPath } from '../lib/content';
+import { postPath, postSlug } from '../lib/content';
 import { flightNumber } from '../lib/flight';
 
 interface Props {
@@ -15,6 +15,7 @@ interface Props {
 const { post, locale, readingMinutes } = Astro.props;
 const copy = getUiCopy(locale).blog;
 const href = postPath(post);
+const slug = postSlug(post);
 const normalize = (value: string) => normalizeFilterValue(value, locale);
 ---
 
@@ -34,7 +35,7 @@ const normalize = (value: string) => normalizeFilterValue(value, locale);
 		<span>{formatReadingTime(readingMinutes, locale)}</span>
 		{post.data.sample && <span class="sample-badge">{copy.sample}</span>}
 	</div>
-	<h3><a href={href}>{post.data.title}</a></h3>
+	<h3><a href={href} transition:name={`post-title-${slug}`}>{post.data.title}</a></h3>
 	<p>{post.data.description}</p>
 	{
 		post.data.topics.length > 0 && (

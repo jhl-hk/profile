@@ -46,7 +46,7 @@ const copy = getUiCopy(locale);
 	<body data-copy-label={copy.actions.copy} data-copied-label={copy.actions.copied}>
 		<a class="skip-link" href="#content">{copy.accessibility.skipToContent}</a>
 		<Header locale={locale} languageTargets={languageTargets} />
-		<main id="content" class:list={['site-main', mainClass]}>
+		<main id="content" class:list={['site-main', mainClass]} transition:name="site-main">
 			<slot />
 		</main>
 		<Footer locale={locale} />
@@ -57,13 +57,16 @@ const copy = getUiCopy(locale);
 	import { initCodeCopy } from '../lib/code-copy';
 	import { initReveals } from '../lib/motion';
 
-	void initReveals();
-	initCodeCopy(document.body);
+	document.addEventListener('astro:page-load', () => {
+		initReveals();
+		initCodeCopy(document.body);
+	});
 </script>
 
 <style>
 	.site-main {
 		min-height: 60vh;
+		overflow-x: clip;
 		padding-block: clamp(3.5rem, 10vw, 8rem) var(--space-section);
 	}
 </style>

@@ -17,6 +17,7 @@ const pendingReveals = new Set<HTMLElement>();
 // Headings split into clipped lines; reverted to plain text once revealed.
 const headingSplits = new Map<HTMLElement, TextSplitter>();
 let revealObserver: IntersectionObserver | undefined;
+let hashListenerBound = false;
 
 // utils.cleanInlineStyles would restore the hidden state written by utils.set, so clear by hand.
 function clearRevealStyles(target: HTMLElement): void {
@@ -96,6 +97,10 @@ function prepare(element: HTMLElement, reduce: boolean): void {
  */
 export function initReveals(): void {
 	if (!('IntersectionObserver' in window)) return;
+	revealObserver?.disconnect();
+	pendingReveals.clear();
+	headingSplits.clear();
+
 	const reduce = reducedMotion.matches;
 	const targets = [...document.querySelectorAll<HTMLElement>('[data-reveal]')].filter(
 		(element) => element.getBoundingClientRect().top >= innerHeight,
@@ -112,6 +117,10 @@ export function initReveals(): void {
 		{ rootMargin: '0px 0px -8% 0px' },
 	);
 	for (const element of targets) revealObserver.observe(element);
+	if (!hashListenerBound) {
+		hashListenerBound = true;
+		addEventListener('hashchange', () => settleReveals(document));
+	}
 }
 
 /** Shows every not-yet-revealed element inside `container` immediately. */

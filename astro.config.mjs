@@ -26,7 +26,7 @@ export default defineConfig({
 	markdown: {
 		processor: satteri({ mdastPlugins: [linkCard()] }),
 		shikiConfig: {
-			themes: { light: 'vitesse-light', dark: 'vitesse-dark' },
+			themes: { light: 'github-light-high-contrast', dark: 'github-dark-default' },
 			defaultColor: false,
 			transformers: [codeFrameTransformer],
 		},

@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { getUiCopy } from '../i18n/ui';
 import { normalizeFilterValue } from '../lib/blog-filter';
-import { postPath } from '../lib/content';
+import { postPath, postSlug } from '../lib/content';
 import { flightNumber } from '../lib/flight';
 import { formatDate, formatReadingTime, type Locale } from '../lib/i18n';
 
@@ -16,6 +16,7 @@ interface Props {
 const { post, locale, readingMinutes } = Astro.props;
 const copy = getUiCopy(locale).blog;
 const href = postPath(post);
+const slug = postSlug(post);
 const normalize = (value: string) => normalizeFilterValue(value, locale);
 ---
 
@@ -28,7 +29,7 @@ const normalize = (value: string) => normalizeFilterValue(value, locale);
 >
 	{
 		post.data.heroImage && (
-			<a class="featured-image" href={href} tabindex="-1" aria-hidden="true">
+			<a class="featured-image" href={href} tabindex="-1" aria-hidden="true" transition:name={`post-hero-${slug}`}>
 				<Image src={post.data.heroImage} width={720} alt="" loading="eager" />
 			</a>
 		)
@@ -43,7 +44,7 @@ const normalize = (value: string) => normalizeFilterValue(value, locale);
 			<span>{formatReadingTime(readingMinutes, locale)}</span>
 			{post.data.sample && <span class="sample-badge">{copy.sample}</span>}
 		</div>
-		<h2><a href={href}>{post.data.title}</a></h2>
+		<h2><a href={href} transition:name={`post-title-${slug}`}>{post.data.title}</a></h2>
 		<p class="description">{post.data.description}</p>
 		{
 			post.data.topics.length > 0 && (

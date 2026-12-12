@@ -67,8 +67,20 @@ const [, origin] = heroMapAirports;
 <script>
 	import { initHeroRoute } from '../lib/live-motion';
 
-	const hero = document.querySelector<HTMLElement>('[data-hero-route]')?.parentElement;
-	if (hero) initHeroRoute(hero);
+	let stopHeroRoute: (() => void) | undefined;
+
+	const mountHeroRoute = () => {
+		stopHeroRoute?.();
+		stopHeroRoute = undefined;
+		const hero = document.querySelector<HTMLElement>('[data-hero-route]')?.parentElement;
+		if (hero) stopHeroRoute = initHeroRoute(hero);
+	};
+
+	document.addEventListener('astro:page-load', mountHeroRoute);
+	document.addEventListener('astro:before-swap', () => {
+		stopHeroRoute?.();
+		stopHeroRoute = undefined;
+	});
 </script>
 
 <style>
@@ -112,7 +124,7 @@ const [, origin] = heroMapAirports;
 
 	/* Fill only: a stroke would also outline where land is cut at the map frame. */
 	.land {
-		fill: color-mix(in srgb, var(--text-faint) 14%, transparent);
+		fill: color-mix(in srgb, var(--text-faint) 18%, transparent);
 	}
 
 	/* The planned track stays dashed; the flown track draws over it. */
@@ -126,7 +138,7 @@ const [, origin] = heroMapAirports;
 	.route-plan {
 		stroke: var(--accent);
 		stroke-dasharray: 3 5;
-		stroke-opacity: 0.45;
+		stroke-opacity: 0.55;
 		stroke-width: 1;
 	}
 
@@ -167,14 +179,14 @@ const [, origin] = heroMapAirports;
 		stroke-width: 1;
 	}
 
-	/* Narrow screens: the map leads the hero in flow instead of sitting behind the copy and snippet. */
+	/* Narrow screens: the map leads the hero cleanly above the copy. */
 	@media (max-width: 720px) {
 		.hero-route {
 			position: relative;
 			inset: auto;
 			width: auto;
-			margin: -2.5rem -1rem -3rem;
-			opacity: 0.7;
+			margin: -1.5rem -1rem -0.5rem;
+			opacity: 0.85;
 		}
 	}
 </style>

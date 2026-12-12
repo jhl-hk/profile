@@ -2,7 +2,7 @@ export const allLocales = ['en', 'ja', 'zh'] as const;
 export type Locale = (typeof allLocales)[number];
 
 // Locales listed here are not built, linked or redirected to.
-export const disabledLocales: readonly Locale[] = ['ja', 'zh'];
+export const disabledLocales: readonly Locale[] = ['ja'];
 export const locales: readonly Locale[] = allLocales.filter((locale) => !disabledLocales.includes(locale));
 export const defaultLocale: Locale = 'en';
 export const prefixedLocales: readonly Locale[] = locales.filter((locale) => locale !== defaultLocale);

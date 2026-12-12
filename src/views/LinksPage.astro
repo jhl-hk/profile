@@ -52,7 +52,7 @@ const monoIcons = new Set(['ian-lau']);
 	languageTargets={staticLanguageTargets('/links/')}
 >
 	<div class="page-shell">
-		<PageIntro locale={locale} hop="links" eyebrow={copy.nav.links} title={copy.links.title} description={copy.links.introduction} />
+		<PageIntro locale={locale} hop="links" title={copy.links.title} description={copy.links.introduction} />
 
 		{
 			linkGroups.map((group) => (
@@ -142,8 +142,10 @@ const monoIcons = new Set(['ian-lau']);
 <script>
 	import { initValueCopy } from '../lib/code-copy';
 
-	const fields = document.querySelector<HTMLElement>('[data-site-fields]');
-	if (fields) initValueCopy(fields);
+	document.addEventListener('astro:page-load', () => {
+		const fields = document.querySelector<HTMLElement>('[data-site-fields]');
+		if (fields) initValueCopy(fields);
+	});
 </script>
 
 <style>
@@ -266,6 +268,11 @@ const monoIcons = new Set(['ian-lau']);
 		border-top: 1px solid var(--border);
 	}
 
+	:global(:lang(zh)) .site-fields > div,
+	:global(:lang(ja)) .site-fields > div {
+		grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+	}
+
 	.site-fields dt {
 		color: var(--text-muted);
 		font-size: var(--text-label);
@@ -278,7 +285,9 @@ const monoIcons = new Set(['ian-lau']);
 	}
 
 	.field-copy {
-		padding: 0.2rem 0.65rem;
+		min-width: 2.75rem;
+		min-height: 2.25rem;
+		padding: 0.2rem 0.75rem;
 		border: 1px solid var(--border);
 		border-radius: var(--radius-pill);
 		background: transparent;
@@ -288,6 +297,12 @@ const monoIcons = new Set(['ian-lau']);
 			color var(--dur-hover) var(--ease-out),
 			border-color var(--dur-hover) var(--ease-out),
 			transform var(--dur-hover) var(--ease-out);
+	}
+
+	@media (max-width: 720px), (pointer: coarse) {
+		.field-copy {
+			min-height: 2.75rem;
+		}
 	}
 
 	.field-copy:active {
@@ -306,6 +321,9 @@ const monoIcons = new Set(['ian-lau']);
 	}
 
 	.site-yaml summary {
+		display: inline-flex;
+		min-height: 2.75rem;
+		align-items: center;
 		color: var(--accent-strong);
 		font-size: 0.9rem;
 		font-weight: 600;
@@ -313,7 +331,7 @@ const monoIcons = new Set(['ian-lau']);
 	}
 
 	.site-yaml[open] summary {
-		margin-bottom: 0.75rem;
+		margin-bottom: 0.35rem;
 	}
 
 	.apply-action {

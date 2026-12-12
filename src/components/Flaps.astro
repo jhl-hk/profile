@@ -4,6 +4,7 @@ interface Props {
 }
 
 const { text } = Astro.props;
+const isWide = (char: string) => /[^\x00-\x7F]/.test(char);
 ---
 
-{Array.from(text).map((char) => (char === ' ' ? <span class="flap" data-blank>&nbsp;</span> : <span class="flap">{char}</span>))}
+{Array.from(text).map((char) => (char === ' ' ? <span class="flap" data-blank>&nbsp;</span> : <span class="flap" data-wide={isWide(char) ? '' : undefined}>{char}</span>))}

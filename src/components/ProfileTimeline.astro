@@ -85,7 +85,7 @@ const formatPeriod = (value: string) => {
 
 	.timeline li {
 		display: grid;
-		grid-template-columns: 9rem minmax(0, 1fr);
+		grid-template-columns: 11.5rem minmax(0, 1fr);
 		gap: clamp(1rem, 4vw, 3rem);
 		padding-block: var(--row);
 		border-top: 1px solid var(--border);
@@ -93,7 +93,14 @@ const formatPeriod = (value: string) => {
 
 	.timeline-period {
 		display: flex;
-		gap: 0.4rem;
+		flex-wrap: wrap;
+		align-content: start;
+		gap: 0.15rem 0.4rem;
+	}
+
+	.timeline-period time,
+	.timeline-period span {
+		white-space: nowrap;
 	}
 
 	.timeline-entry--current .timeline-period {
@@ -142,7 +149,7 @@ const formatPeriod = (value: string) => {
 	.timeline-body::before {
 		content: '';
 		position: absolute;
-		top: 0.4rem;
+		top: 0.62rem;
 		left: 0.25rem;
 		width: 8px;
 		height: 8px;
@@ -154,7 +161,7 @@ const formatPeriod = (value: string) => {
 	.timeline-body::after {
 		content: '';
 		position: absolute;
-		top: calc(0.4rem + 12px);
+		top: calc(0.62rem + 12px);
 		bottom: calc(var(--row) * -1);
 		left: calc(0.25rem + 3.5px);
 		width: 1px;
@@ -178,6 +185,12 @@ const formatPeriod = (value: string) => {
 
 		to {
 			box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 0%, transparent);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.timeline-entry--current .timeline-body::before {
+			animation: none;
 		}
 	}
 </style>

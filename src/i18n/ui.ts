@@ -39,6 +39,7 @@ export interface UiCopy {
   blog: {
     title: string;
     empty: string;
+    browseEnglish: string;
     featured: string;
     sample: string;
     search: string;
@@ -60,7 +61,6 @@ export interface UiCopy {
     tags: string;
     active: string;
     externalProject: string;
-    personal: string;
   };
   links: {
     title: string;
@@ -162,6 +162,7 @@ const uiCopy: Record<Locale, UiCopy> = {
     blog: {
       title: 'Notes on building useful things.',
       empty: 'No posts yet.',
+      browseEnglish: 'Read posts in English',
       featured: 'Featured',
       sample: 'Sample',
       search: 'Search posts',
@@ -183,7 +184,6 @@ const uiCopy: Record<Locale, UiCopy> = {
       tags: 'Tags',
       active: 'Active',
       externalProject: 'Visit external project',
-      personal: 'Personal open source',
     },
     links: {
       title: 'Friends and neighbours on the web.',
@@ -288,6 +288,7 @@ const uiCopy: Record<Locale, UiCopy> = {
     blog: {
       title: '役に立つものをつくるための記録。',
       empty: 'まだ投稿はありません。',
+      browseEnglish: '英語の記事を読む',
       featured: '注目の記事',
       sample: 'サンプル',
       search: '記事を検索',
@@ -309,7 +310,6 @@ const uiCopy: Record<Locale, UiCopy> = {
       tags: 'タグ',
       active: '活動中',
       externalProject: '外部のプロジェクトを見る',
-      personal: '個人のオープンソース',
     },
     links: {
       title: 'Web でつながる友人たち。',
@@ -414,6 +414,7 @@ const uiCopy: Record<Locale, UiCopy> = {
     blog: {
       title: '关于创造有用事物的笔记。',
       empty: '暂时没有文章。',
+      browseEnglish: '阅读英文文章',
       featured: '精选文章',
       sample: '示例',
       search: '搜索文章',
@@ -435,7 +436,6 @@ const uiCopy: Record<Locale, UiCopy> = {
       tags: '标签',
       active: '进行中',
       externalProject: '访问外部项目',
-      personal: '个人开源项目',
     },
     links: {
       title: '网上的朋友与邻居。',

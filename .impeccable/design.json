@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T01:15:00Z",
+  "title": "Design System: jhl.idv.hk",
+  "extensions": {
+    "colorMeta": {
+      "paper-warm": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#f5f0e8",
+        "tonalRamp": ["#292724", "#47423c", "#655f58", "#878077", "#aba49a", "#cdc6bc", "#e6dfd4", "#f5f0e8"]
+      },
+      "charcoal-night": {
+        "role": "neutral",
+        "displayName": "Charcoal Night",
+        "canonical": "#191817",
+        "tonalRamp": ["#121110", "#191817", "#262422", "#393633", "#57534e", "#807a73", "#b8b2aa", "#eeeae4"]
+      },
+      "amber-brass": {
+        "role": "primary",
+        "displayName": "Brass Amber",
+        "canonical": "#b0700f",
+        "tonalRamp": ["#3b2300", "#5e3800", "#8a5300", "#b0700f", "#cf8c28", "#e0a449", "#f4c16f", "#fce2b4"]
+      },
+      "amber-deep": {
+        "role": "primary",
+        "displayName": "Deep Amber Ink",
+        "canonical": "#8a5300",
+        "tonalRamp": ["#2e1b00", "#4f2f00", "#6e4200", "#8a5300", "#b0700f", "#d18f2c", "#ebba6c", "#fae3bd"]
+      },
+      "panel-chassis": {
+        "role": "neutral",
+        "displayName": "Panel Chassis",
+        "canonical": "#1c1b19",
+        "tonalRamp": ["#0d0c0b", "#141312", "#1c1b19", "#2b2926", "#423f3b", "#6a655e", "#aba59b", "#f3eee5"]
+      },
+      "led-green": {
+        "role": "secondary",
+        "displayName": "Link LED Green",
+        "canonical": "#6fd08c",
+        "tonalRamp": ["#15331e", "#1f4d2d", "#2e7042", "#43965b", "#5ab874", "#6fd08c", "#9ee3b2", "#d4f5dd"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero name and subpage H1 headlines." },
+      "headline": { "displayName": "Section Headline", "purpose": "Top-ruled H2 section headers." },
+      "title": { "displayName": "Row Title", "purpose": "Post, project, and timeline entry headings." },
+      "body": { "displayName": "Body", "purpose": "Default interface and summary copy." },
+      "prose": { "displayName": "Article Prose", "purpose": "Long-form reading column capped at 720px." },
+      "label": { "displayName": "UI Label", "purpose": "Action links, metadata labels, and rail titles." },
+      "code": { "displayName": "Code", "purpose": "Monospace strictly for code blocks, terminal lines, and registry tags." }
+    },
+    "shadows": [
+      { "name": "whisper", "value": "0 1rem 3rem rgba(48, 43, 38, 0.06)", "purpose": "Ambient grounding on surface cards and dark hardware panels (light)." },
+      { "name": "whisper-dark", "value": "0 1rem 3rem rgba(0, 0, 0, 0.14)", "purpose": "Ambient grounding on surface cards and dark hardware panels (dark)." },
+      { "name": "waypoint-halo", "value": "0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent)", "purpose": "Calm focus halo on active TOC waypoints and current timeline entries." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Default easing for hover, press, and menu transitions." },
+      { "name": "ease-reveal", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Scroll reveal curve for container and heading entrances." },
+      { "name": "dur-hover", "value": "160ms", "purpose": "Standard hover and interactive state transition duration." }
+    ],
+    "breakpoints": [
+      { "name": "toc-collapse", "value": "1180px" },
+      { "name": "nav-stack", "value": "880px" },
+      { "name": "mobile", "value": "720px" },
+      { "name": "compact", "value": "520px" },
+      { "name": "narrow", "value": "420px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill Action",
+      "kind": "button",
+      "refersTo": "action-primary",
+      "description": "Primary hero CTA pill paired with a quiet text action link.",
+      "html": "<a class=\"ds-action-primary\" href=\"#\">About <span aria-hidden=\"true\">→</span></a>",
+      "css": ".ds-action-primary { display: inline-flex; min-height: 2.75rem; align-items: center; gap: 0.3em; padding: 0 1.15rem; border: 1px solid var(--border, rgba(48,43,38,0.12)); border-radius: 999px; background: var(--surface-raised, rgba(255,255,255,0.58)); color: var(--text, #292724); font-family: var(--font-ui, Georgia, serif); font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: border-color 160ms cubic-bezier(0.23,1,0.32,1), color 160ms cubic-bezier(0.23,1,0.32,1), transform 160ms cubic-bezier(0.23,1,0.32,1); } .ds-action-primary span { display: inline-block; transition: transform 160ms cubic-bezier(0.23,1,0.32,1); } .ds-action-primary:hover { border-color: color-mix(in srgb, var(--accent, #b0700f) 55%, var(--border, rgba(48,43,38,0.12))); color: var(--accent-strong, #8a5300); } .ds-action-primary:hover span { transform: translateX(2px); } .ds-action-primary:active { transform: scale(0.97); } .ds-action-primary:focus-visible { outline: 3px solid var(--focus, #b0700f); outline-offset: 3px; }"
+    },
+    {
+      "name": "Action Link",
+      "kind": "button",
+      "refersTo": "action-link",
+      "description": "Inline accent action link for section headers, hero secondary CTA, and index navigation.",
+      "html": "<a class=\"ds-action-link\" href=\"#\">View all <span aria-hidden=\"true\">→</span></a>",
+      "css": ".ds-action-link { display: inline-flex; min-height: 2.75rem; align-items: center; gap: 0.3em; color: var(--accent-strong, #8a5300); font-family: var(--font-ui, Georgia, serif); font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: color 160ms cubic-bezier(0.23,1,0.32,1); } .ds-action-link span { display: inline-block; transition: transform 160ms cubic-bezier(0.23,1,0.32,1); } .ds-action-link:hover { color: var(--text, #292724); } .ds-action-link:hover span { transform: translateX(2px); } .ds-action-link:focus-visible { outline: 3px solid var(--focus, #b0700f); outline-offset: 3px; }"
+    },
+    {
+      "name": "Pill Navigation",
+      "kind": "nav",
+      "refersTo": "pill-nav",
+      "description": "Centered hairline pill housing primary site sections with 44px touch targets.",
+      "html": "<nav class=\"ds-pill-nav\" aria-label=\"Primary\"><a class=\"ds-nav-link ds-nav-active\" aria-current=\"page\" href=\"#\">Home</a><a class=\"ds-nav-link\" href=\"#\">Blog</a><a class=\"ds-nav-link\" href=\"#\">Projects</a><a class=\"ds-nav-link\" href=\"#\">About</a></nav>",
+      "css": ".ds-pill-nav { display: inline-flex; align-items: center; gap: 0.2rem; padding: 0.25rem; border: 1px solid var(--border, rgba(48,43,38,0.12)); border-radius: 999px; background: var(--surface-raised, rgba(255,255,255,0.58)); } .ds-nav-link { display: inline-flex; min-width: 2.75rem; min-height: 2.75rem; align-items: center; justify-content: center; padding: 0.45rem 0.85rem; border-radius: 999px; color: var(--text-muted, #655f58); font-family: var(--font-ui, Georgia, serif); font-size: 0.9rem; text-decoration: none; transition: color 160ms cubic-bezier(0.23,1,0.32,1); } .ds-nav-link:hover { color: var(--text, #292724); } .ds-nav-active { background: var(--surface-muted, rgba(57,48,41,0.05)); color: var(--text, #292724); } .ds-nav-link:focus-visible { outline: 3px solid var(--focus, #b0700f); outline-offset: 3px; }"
+    },
+    {
+      "name": "Static Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Non-interactive metadata pill for skills and project highlights.",
+      "html": "<span class=\"ds-chip\">BGP routing (BIRD)</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; padding: 0.15rem 0.6rem; border: 1px solid var(--border, rgba(48,43,38,0.12)); border-radius: 999px; color: var(--text-muted, #655f58); font-family: var(--font-ui, Georgia, serif); font-size: 0.78rem; line-height: 1.5; }"
+    },
+    {
+      "name": "Surface Card Link",
+      "kind": "card",
+      "refersTo": "surface-card",
+      "description": "Hairline-framed clickable card used for friend links and article navigation.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-title\">JianyueLab <span aria-hidden=\"true\">↗</span></span><span class=\"ds-card-meta\">jianyuelab.co</span></a>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 0.45rem; padding: 1.15rem 1.25rem; border: 1px solid var(--border, rgba(48,43,38,0.12)); border-radius: 1rem; background: var(--surface-raised, rgba(255,255,255,0.58)); box-shadow: var(--shadow-whisper, 0 1rem 3rem rgba(48,43,38,0.06)); color: var(--text, #292724); font-family: var(--font-ui, Georgia, serif); text-decoration: none; transition: border-color 160ms cubic-bezier(0.23,1,0.32,1), transform 160ms cubic-bezier(0.23,1,0.32,1); } .ds-card:hover { border-color: color-mix(in srgb, var(--accent, #b0700f) 55%, var(--border, rgba(48,43,38,0.12))); } .ds-card:active { transform: scale(0.99); } .ds-card:focus-visible { outline: 3px solid var(--focus, #b0700f); outline-offset: 3px; } .ds-card-title { font-size: 1.2rem; font-weight: 500; } .ds-card-meta { color: var(--text-muted, #655f58); font-size: 0.8rem; }"
+    },
+    {
+      "name": "Split-Flap Status Board",
+      "kind": "custom",
+      "refersTo": "board-surface",
+      "description": "Dark physical hardware status board that stays dark across light and dark themes.",
+      "html": "<span class=\"ds-board\"><span class=\"ds-led\" aria-hidden=\"true\"></span><span class=\"ds-flap\">A</span><span class=\"ds-flap\">C</span><span class=\"ds-flap\">T</span><span class=\"ds-flap\">I</span><span class=\"ds-flap\">V</span><span class=\"ds-flap\">E</span></span>",
+      "css": ".ds-board { display: inline-flex; align-items: center; gap: 0.14em; padding: 0.3rem 0.45rem 0.3rem 0.6rem; border-radius: 1rem; background: #1c1b19; color: #f3eee5; font-family: var(--font-ui, Georgia, serif); font-size: 0.72rem; font-weight: 600; font-variant-numeric: tabular-nums; box-shadow: 0 1rem 3rem rgba(48,43,38,0.06), inset 0 1px 0 rgba(255,255,255,0.05); } .ds-led { width: 0.45rem; height: 0.45rem; margin-right: 0.35rem; border-radius: 50%; background: #6fd08c; box-shadow: 0 0 0 2px rgba(111,208,140,0.24); } .ds-flap { position: relative; display: inline-block; min-width: 1.18em; border-radius: 2px; background: linear-gradient(#2c2a27 50%, #23211f 50%); line-height: 1.75; text-align: center; } .ds-flap::after { content: ''; position: absolute; inset: 50% 0 auto; height: 1px; background: rgba(0,0,0,0.6); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Aviator's Paper Logbook",
+    "overview": "jhl.idv.hk pairs the quiet permanence of warm printed stationery with the precision of physical flight and rack instruments. Reading surfaces stay calm, generous, and typographically disciplined in a single serif family, while dark anodized hardware panels (ServerRack, FlightStrip, split-flap status badges) appear as physical objects embedded on the page—consistent across both light paper and dark charcoal themes.\n\nThe system favors restraint over ornament: hairline rules divide sections, ink hierarchy replaces boxes wherever lists suffice, and motion is reserved for authored domain moments (the great-circle route, split-flap settles, live rack port lamps, and scroll-tracked flight-plan waypoints).",
+    "keyCharacteristics": [
+      "Warm stationery paper in light mode and deep charcoal in dark mode, unified by a single brass-amber accent.",
+      "One serif typeface (Source Serif 4) for both interface chrome and long-form prose; JetBrains Mono strictly for code.",
+      "Physical dark instrument panels (.board-surface) that remain dark in both light and dark themes.",
+      "Hairline-divided editorial lists rather than repetitive card grids, with generous vertical section breathing room.",
+      "Tactile, WCAG-accessible controls with >=44px mobile hit areas and component-scoped reduced-motion handling."
+    ],
+    "rules": [
+      {
+        "name": "The One-Accent Rule",
+        "body": "Brass amber is the sole chromatic accent on page surfaces; green (#6fd08c) appears exclusively on hardware status LEDs and syntax strings (--code-string).",
+        "section": "colors"
+      },
+      {
+        "name": "The Physical-Panel Rule",
+        "body": ".board-surface panels stay dark (#1c1b19) in both light and dark themes because they represent physical hardware mounted on the page.",
+        "section": "colors"
+      },
+      {
+        "name": "The One-Serif Rule",
+        "body": "Interface chrome and reading copy share Source Serif 4. Never introduce a sans-serif UI font, and reserve JetBrains Mono strictly for code, terminal output, and network registry tags.",
+        "section": "typography"
+      },
+      {
+        "name": "The Whisper-Depth Rule",
+        "body": "Never stack heavy drop shadows or colored halos on page cards; use 1px hairline border shifts toward --accent on hover instead.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep Source Serif 4 as the sole UI and reading typeface, reserving JetBrains Mono strictly for code, terminal snippets, and network registry tags.",
+      "Do preserve >=4.5:1 contrast in both light and dark modes (including syntax tokens and dark .board-surface panels) and >=44px tap targets on mobile/coarse pointers.",
+      "Do handle prefers-reduced-motion: reduce at the component/animation level rather than with a universal 0.01ms !important rule."
+    ],
+    "donts": [
+      "Don't place redundant .eyebrow kickers above headings that already sit beneath TraceBreadcrumb or stand clearly on their own.",
+      "Don't wrap every list item in a boxed card when a hairline-divided editorial row communicates the hierarchy more cleanly.",
+      "Don't hotlink third-party images into chrome like the footer; commit local optimized assets under src/assets/."
+    ]
+  }
+}

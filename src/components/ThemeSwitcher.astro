@@ -88,4 +88,15 @@ const copy = getUiCopy(locale).accessibility;
 		opacity: 1;
 		transform: scale(1) rotate(0);
 	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.theme-switcher,
+		svg {
+			transition: none;
+		}
+
+		.theme-switcher:active {
+			transform: none;
+		}
+	}
 </style>

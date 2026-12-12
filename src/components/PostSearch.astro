@@ -38,59 +38,65 @@ const initialResult = copy.resultCount.replace('{count}', String(count));
 	import { createListLayout } from '../lib/list-layout';
 	import { settleReveals } from '../lib/motion';
 
-	document.querySelectorAll<HTMLElement>('[data-post-search]').forEach((search) => {
-		const root = search.closest<HTMLElement>('[data-blog-index]');
-		const input = search.querySelector<HTMLInputElement>('input[type="search"]');
-		const output = search.querySelector<HTMLElement>('[aria-live="polite"]');
-		if (!root || !input || !output) return;
+	const mountPostSearch = () => {
+		document.querySelectorAll<HTMLElement>('[data-post-search]').forEach((search) => {
+			if (search.dataset.bound === 'true') return;
+			const root = search.closest<HTMLElement>('[data-blog-index]');
+			const input = search.querySelector<HTMLInputElement>('input[type="search"]');
+			const output = search.querySelector<HTMLElement>('[aria-live="polite"]');
+			if (!root || !input || !output) return;
+			search.dataset.bound = 'true';
 
-		const rows = root.querySelectorAll<HTMLElement>('[data-post-row]');
-		const list = root.querySelector<HTMLElement>('[data-post-list]');
-		const topicButtons = root.querySelectorAll<HTMLButtonElement>('[data-topic-filter]');
-		const locale = search.dataset.locale ?? 'en';
-		let selectedTopic = '';
-		let updateList: ((apply: () => void) => void) | undefined;
+			const rows = root.querySelectorAll<HTMLElement>('[data-post-row]');
+			const list = root.querySelector<HTMLElement>('[data-post-list]');
+			const topicButtons = root.querySelectorAll<HTMLButtonElement>('[data-topic-filter]');
+			const locale = search.dataset.locale ?? 'en';
+			let selectedTopic = '';
+			let updateList: ((apply: () => void) => void) | undefined;
 
-		const update = () => {
-			const query = input.value;
-			let matches = 0;
-			const applyFilter = () => {
-				rows.forEach((row) => {
-					const title = row.dataset.title ?? '';
-					const description = row.dataset.description ?? '';
-					const topics = (row.dataset.topics ?? '').split('|').filter(Boolean);
-					const matchesPost = matchesPostFilter({ title, description, topics }, query, selectedTopic, locale);
-					setPostFilterVisibility(row, matchesPost);
-					if (!row.hidden) matches += 1;
-				});
-				// A year heading hides when none of its posts match.
-				root.querySelectorAll<HTMLElement>('[data-year-group]').forEach((group) => {
-					group.hidden = !group.querySelector('[data-post-row]:not([hidden])');
-				});
+			const update = () => {
+				const query = input.value;
+				let matches = 0;
+				const applyFilter = () => {
+					rows.forEach((row) => {
+						const title = row.dataset.title ?? '';
+						const description = row.dataset.description ?? '';
+						const topics = (row.dataset.topics ?? '').split('|').filter(Boolean);
+						const matchesPost = matchesPostFilter({ title, description, topics }, query, selectedTopic, locale);
+						setPostFilterVisibility(row, matchesPost);
+						if (!row.hidden) matches += 1;
+					});
+					// A year heading hides when none of its posts match.
+					root.querySelectorAll<HTMLElement>('[data-year-group]').forEach((group) => {
+						group.hidden = !group.querySelector('[data-post-row]:not([hidden])');
+					});
+				};
+
+				if (!updateList) {
+					settleReveals(root);
+					updateList = list ? createListLayout(list, '[data-post-row]') : (apply) => apply();
+				}
+				updateList(applyFilter);
+
+				output.textContent = matches === 0
+					? search.dataset.noResults ?? ''
+					: (search.dataset.resultCount ?? '{count}').replace('{count}', String(matches));
 			};
 
-			if (!updateList) {
-				settleReveals(root);
-				updateList = list ? createListLayout(list, '[data-post-row]') : (apply) => apply();
-			}
-			updateList(applyFilter);
-
-			output.textContent = matches === 0
-				? search.dataset.noResults ?? ''
-				: (search.dataset.resultCount ?? '{count}').replace('{count}', String(matches));
-		};
-
-		input.addEventListener('input', update);
-		topicButtons.forEach((button) => {
-			button.addEventListener('click', () => {
-				selectedTopic = button.dataset.topicFilter ?? '';
-				topicButtons.forEach((candidate) => {
-					candidate.setAttribute('aria-pressed', String(candidate === button));
+			input.addEventListener('input', update);
+			topicButtons.forEach((button) => {
+				button.addEventListener('click', () => {
+					selectedTopic = button.dataset.topicFilter ?? '';
+					topicButtons.forEach((candidate) => {
+						candidate.setAttribute('aria-pressed', String(candidate === button));
+					});
+					update();
 				});
-				update();
 			});
 		});
-	});
+	};
+
+	document.addEventListener('astro:page-load', mountPostSearch);
 </script>
 
 <style>

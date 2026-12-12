@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import orbitLogo from "../assets/footer/orbit-logo.webp";
 import { SITE_NAME } from "../consts";
 import { getUiCopy } from "../i18n/ui";
 import { defaultLocale, type Locale } from "../lib/i18n";
@@ -13,7 +15,7 @@ const copy = getUiCopy(locale);
 const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" transition:name="site-footer">
   <div class="footer-inner page-shell">
     <div>
       <p class="footer-name">{SITE_NAME}</p>
@@ -25,11 +27,11 @@ const year = new Date().getFullYear();
           <span>{copy.footer.poweredBy.before}</span>
         )}
         <a href="https://yunzheng.space/orbit" target="_blank" rel="noopener noreferrer">
-          <img
-            src="https://yunzheng.space/assets/logo-sm.webp"
+          <Image
+            src={orbitLogo}
             alt=""
-            width="45"
-            height="20"
+            width={45}
+            height={20}
             loading="lazy"
             decoding="async"
           />
@@ -48,12 +50,16 @@ const year = new Date().getFullYear();
 <script>
   import { connectionReadout } from "../lib/connection";
 
-  const output = document.querySelector<HTMLElement>("[data-connection]");
-  const [timing] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
-  if (output && timing) {
-    output.textContent = `${output.dataset.label}${connectionReadout(timing, output.dataset.cached ?? "")}`;
-    output.hidden = false;
-  }
+  const mountConnectionReadout = () => {
+    const output = document.querySelector<HTMLElement>("[data-connection]");
+    const [timing] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    if (output && timing) {
+      output.textContent = `${output.dataset.label}${connectionReadout(timing, output.dataset.cached ?? "")}`;
+      output.hidden = false;
+    }
+  };
+
+  document.addEventListener("astro:page-load", mountConnectionReadout);
 </script>
 
 <style>
@@ -71,18 +77,13 @@ const year = new Date().getFullYear();
 
   .footer-name,
   .footer-meta,
-  .powered-by,
-  .filing {
+  .powered-by {
     margin: 0;
   }
 
   .footer-name {
     font-family: var(--font-ui);
     font-weight: 600;
-  }
-
-  .filing {
-    grid-column: 1 / -1;
   }
 
   .connection {
@@ -100,8 +101,10 @@ const year = new Date().getFullYear();
 
   .powered-by a {
     display: inline-flex;
+    min-height: 2.75rem;
     align-items: center;
     gap: 0.35rem;
+    margin-block: -0.5rem;
     color: var(--text-muted);
     transition: color var(--dur-hover) var(--ease-out);
   }
@@ -113,18 +116,19 @@ const year = new Date().getFullYear();
   }
 
   .powered-by img {
-    width: auto;
+    width: 2.475rem;
     height: 1.1rem;
+    object-fit: contain;
+  }
+
+  :global(:root[data-theme='dark']) .powered-by img {
+    filter: brightness(1.4) saturate(1.1);
   }
 
   @media (max-width: 620px) {
     .footer-inner {
       grid-template-columns: 1fr;
       align-items: start;
-    }
-
-    .filing {
-      grid-column: auto;
     }
   }
 </style>

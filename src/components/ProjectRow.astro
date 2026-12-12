@@ -95,6 +95,12 @@ const url = new URL(project.url);
 		}
 	}
 
+	@media (prefers-reduced-motion: reduce) {
+		.lamp {
+			animation: none;
+		}
+	}
+
 	.project-copy .project-host {
 		margin: 0.85rem 0 0;
 		font-family: var(--font-ui);
